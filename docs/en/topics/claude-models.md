@@ -2,7 +2,7 @@
 
 ## Overview
 
-Anthropic's Claude model family. Current tiers: the flagship Opus line (latest: Opus 5); the higher Mythos class (latest: Fable 5.1 / Mythos 5.1, positioned above Opus — same underlying model, different safeguard levels, with Fable generally available to everyone and Mythos restricted to U.S. companies/individuals in Anthropic's trusted-access programs); the balanced Sonnet; and the lightweight Haiku. Available via the Claude API, Amazon Bedrock, Google Vertex AI, and Microsoft Foundry.
+Anthropic's Claude model family. Current tiers: the flagship Opus line (latest: Opus 5.5); the higher Mythos class (latest: Fable 5.2 / Mythos 5.2, positioned above Opus — same underlying model, different safeguard levels, with Fable generally available to everyone and Mythos restricted to trusted organizations verified through the Cyber/Life Sciences verification programs); the balanced Sonnet; and the lightweight Haiku. Available via the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, and Google Cloud (Anthropic's own managed offering).
 
 ## Why It Matters
 
@@ -36,6 +36,26 @@ Claude is one of the mainstream model choices for agent and coding workloads. Ev
 - [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 ## Timeline
+
+### [2026-12-09](/en/today/2026-12-09)
+
+The Messages API adds async tool support: slow-running tool calls can return `status: "running"` first, instead of holding the whole request open until completion — a basic extension to the synchronous tool-calling model, covering genuinely long-running operations (long batch jobs, external approval workflows) without having to simulate asynchrony through polling or client-side request splitting. Same day: the Admin API adds IP-allowlist management, and Security Center reaches formal GA for Enterprise.
+
+### [2026-11-23](/en/today/2026-11-23)
+
+Claude Opus 4.5 is announced for retirement, service ending 2027-01-22, continuing the roughly two-month cadence seen with Sonnet 4.5's retirement. Same day, Claude Code's Code Mode (see the [coding-agents](/en/topics/coding-agents) 11-12 entry) extends to the Claude Platform on Bedrock/Vertex/Foundry/AWS.
+
+### [2026-11-09](/en/today/2026-11-09)
+
+Claude Fable 5.2 and Claude Mythos 5.2 launch: positioned as the tier above Opus 5.5, with Fable generally available and Mythos still restricted to trusted organizations verified through the Cyber/Life Sciences verification programs. Pricing holds at $8/$40 per million tokens (input/output); fast mode (up to 2.5x faster output) runs $16/$80. Output is roughly 30% faster than the 5.1 generation. Key benchmarks: FrontierCode 2.0 scores 49.1% (vs. Fable 5.1's 32.4%, Opus 5.5's 45.5%, GPT-6 Astra's 42.8%, and Gemini 4 Carbon's 41.1%); OSWorld 2.1 scores 89.3%; Humanity's Last Exam (with tools) scores 74.2%. At High effort, Fable 5.2's coding score can match Opus 5.5's best result at roughly half the cost — continuing the strategy of using effort tiers rather than model swaps for selection. **Breaking changes**: a failed prefix check now returns a direct 400 when `prefix_mismatch_behavior` isn't set; the legacy `computer_20251124` tool returns 400 outside Bedrock; the Advisor tool only accepts Fable/Mythos 5.2 as advisors; thinking blocks are dropped across a model switch; 30-day data retention is required.
+
+### [2026-10-22](/en/today/2026-10-22)
+
+Claude models arrive on Google Cloud ("Claude Models on Google Cloud"): Anthropic's own managed offering, billed through the GCP Marketplace, distinct from the earlier Vertex AI integration — continuing the "multi-cloud distribution" strategy with another channel alongside Bedrock, Vertex AI, and Microsoft Foundry (see [cloud-agent-platforms](/en/topics/cloud-agent-platforms)).
+
+### [2026-10-21](/en/today/2026-10-21)
+
+Anthropic ships a new API major version, `2026-10-21`, alongside major-version bumps across the entire client SDK line — Python 2.0.0, TypeScript 1.0.0, C# 13.0.0, Go 2.0.0, Java 3.0.0, PHP 1.0.0 (new), Ruby 2.0.0, and the `ant` CLI 2.0.0 — all relicensed from MIT to Apache 2.0. Apache 2.0 carries an explicit patent grant, friendlier to enterprise legal review; nearly every language's SDK bumping its major version the same day signals a batch of cross-language breaking interface changes, so check each language's changelog individually before upgrading.
 
 ### [2026-10-09](/en/today/2026-10-09)
 

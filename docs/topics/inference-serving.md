@@ -36,6 +36,14 @@ Dharma AI 的研究指出：企业级 AI 集群普遍只有 30%-50% 的利用率
 
 ## Timeline
 
+### [2026-11-24](/today/2026-11-24)
+
+Google 11 月更新汇总：新增两款第 8 代 TPU 型号 **TPU 8tx**（硬件级机密推理）与 **TPU 8i Max**（面向超大上下文窗口），与已有的 TPU 8t（训练）、TPU 8i（实时推理）并列——延续 TPU 产品线按工作负载特性（机密计算、长上下文）继续细分的路线，而非单纯堆算力规格。
+
+### [2026-11-18](/today/2026-11-18)
+
+Microsoft Ignite 2026 基础设施批量 GA：**Azure Cobalt 200 VM** 转 GA——Arm Neoverse V3 级，132 个活跃核心（两颗 66 核 chiplet，台积电 N3 工艺），每核 3MB L2、192MB L3、12 通道 DDR5、片上集成 Azure Integrated HSM，官方宣称比 Cobalt 100 性能提升超 50%，VM 最高扩展到 128 vCPU——是对 10-13 芯片层披露的落地确认，补齐"芯片发布→实际可租用"之间的真实时间差；**HorizonDB** 转 GA——Microsoft 新的分布式 Postgres 兼容数据库，首次专门为"Agent 工作负载规模"定位一款数据库产品；**AKS 托管 GPU 节点池** 转 GA，同时发布 Foundry-on-AKS。
+
 ### [2026-10-13](/today/2026-10-13)
 
 Azure 发布基础设施全栈披露：自研芯片 Maia 300 相比主流 GPU 系统每瓦特算力提升 40%、整机柜吞吐量达 Maia 200 的 7 倍；CPU Cobalt 200 性能较 Cobalt 100 提升超 50%、**Agent 场景延迟降低 33%**；网络侧 Multipath Reliable Connection 两层架构支持 10 万+ GPU 组网，光互联多源协议（OCI MSA）作为开放规范发布；电力侧 800V 直流供电转型、Mt. Diablo 高压数据中心架构；安全侧开源 Tessera 集成 HSM（架构/规范/协议/固件全公开）。首次把"Agent 场景延迟"作为硬件设计的直接衡量指标提出——继 10-12 Maia 300 架构深度解析之后同一波披露里范围更广的版本，印证自研芯片竞争叙事持续细化到服务 Agent 工作负载。

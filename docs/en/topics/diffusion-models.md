@@ -28,6 +28,14 @@ The bottleneck for deploying image/video generation is inference cost and VRAM. 
 
 ## Timeline
 
+### [2026-11-05](/en/today/2026-11-05)
+
+Google launches the full Gemini Omni 1.2 Flash release: native video clip length extends from 1.1's 10 seconds to 15 seconds, visual consistency improves, and multi-turn conversational editing is supported; Google says pricing drops roughly 30% (third-party estimates put it around $0.07/second at 720p). Available via the Gemini API and Google Cloud, with any Google account getting 3 free 15-second generations per month in Google Vids — video generation's "per-clip length" keeps inching up while prices keep falling, gradually retracing the cost curve image generation already went through (see [gemini-models](/en/topics/gemini-models)).
+
+### [2026-11-04](/en/today/2026-11-04)
+
+OpenAI releases GPT-Image-2.6 "Sunburst" and "Flare": adds adjustable generation complexity, SVG vector and animated GIF output, and markup-guided editing — the first time a mainstream image-generation model has natively supported vector/animated formats, without needing post-processing conversion, widening the range of scenarios (icons, UI assets, lightweight animation) where generated output can be used directly.
+
 ### [2026-10-06](/en/today/2026-10-06)
 
 Google launches Gemini Nano Banana 2.1: an image-generation/conversational-editing model keeping Flash-level speed and cost while improving visual quality, prompt adherence, multi-turn character consistency, text rendering, and wide/panoramic aspect-ratio generation — continuing the "frequent, incremental Flash-tier iteration" playbook applied to the image-generation line (see [gemini-models](/en/topics/gemini-models)).

@@ -48,6 +48,7 @@ Skills 把"教会 Agent 做一件事"从 prompt 工程变成了可分发、可�
 | HKUDS/CLI-Anything | 新晋（2026-10-14 上榜，累计约 5.2 万 star） | 7 阶段自动化流水线，为任意 GUI 软件生成 Agent 原生命令行接口（REPL+JSON+SKILL.md），已统一收纳进 `skills/` 目录 |
 | vxcontrol/pentagi | 新晋（2026-10-14 上榜，累计约 2.88 万 star） | 全自主渗透测试 Agent 系统，隔离 Docker 沙箱 + 20 余种内置安全工具 |
 | ifixai-ai/iFixAi | 新晋（2026-10-14 上榜，累计约 2.37 万 star） | 120 秒内独立审计 Agent 是否真的完成了业务该做的事（而非只测技术能力），对标 EU AI Act/ISO 42001/NIST AI RMF/OWASP LLM Top 10 出合规分 |
+| cloudflare/security-audit-skill | 新晋（2026-12-09 重新发布，此前版本据报道已突破 8 万 star） | Cloudflare 官方发布，六阶段多子 Agent 安全审计 Skill，把 Claude Code/Copilot 等编码 Agent 变成代码库安全审计员 |
 | knowledge-work-plugins | 新晋（2026-10-08 上榜，累计约 2.73 万 star） | 面向知识工作者的开源插件仓库，主要配合 Claude Cowork 使用 |
 | superpowers | 2026-10-01 重新上榜（单日 +888） | Agentic skills 框架 + 开发方法论 |
 | OpenShell（NVIDIA） | 新晋（2026-10-01 上榜，单日 +2,503，当日涨速最快） | Rust 编写的"安全、私有"自主 AI Agent 运行时——官方大厂亲自下场做 Agent 执行隔离基础设施 |
@@ -71,6 +72,14 @@ Skills 把"教会 Agent 做一件事"从 prompt 工程变成了可分发、可�
 - [Claude Code 高星仓库排行](https://githublb.vercel.app/topic/claude-code)
 
 ## Timeline
+
+### [2026-12-09](/today/2026-12-09)
+
+Cloudflare 重新发布开源 **security-audit-skill**：六阶段多子 Agent 安全审计 Skill，把 Claude Code、Copilot 等编码 Agent 变成多阶段安全审计员，覆盖代码库安全扫描；此前版本据报道已突破 8 万星。和已收录的 iFixAi（业务目标审计）、pentagi/ARTEX（渗透测试）共同构成"用 Agent 审计 Agent/代码安全"这一细分方向里厂商自营与社区开源并行发展的格局——基础设施厂商亲自下场发布安全审计 Skill，说明这类工具正从纯社区项目走向厂商官方供给（详见新建的 [ai-cybersecurity](/topics/ai-cybersecurity)）。
+
+### [2026-11-25](/today/2026-11-25)
+
+Claude Code 新增"从 MCP 服务器加载 Skill"公测——MCP 服务器现在可以直接暴露 Skill 定义供 Claude Code 使用，把 Skill 的分发路径从"仓库/awesome 清单"扩展到"随 MCP 服务器一起分发"，是 Skill 生态分发渠道的又一次扩张（协议侧细节详见 [mcp](/topics/mcp)）。
 
 ### [2026-10-14](/today/2026-10-14)
 

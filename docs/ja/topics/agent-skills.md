@@ -48,6 +48,7 @@ Topic 作成時（2026-07）の高スター代表リポジトリ：
 | HKUDS/CLI-Anything | 新登場（2026-10-14 Trending 入り、累計約 5.2 万スター） | 任意の GUI ソフトウェア向けに Agent ネイティブな CLI（REPL+JSON+SKILL.md）を生成する 7 段階自動化パイプライン、`skills/` ディレクトリに統一 |
 | vxcontrol/pentagi | 新登場（2026-10-14 Trending 入り、累計約 2.88 万スター） | 隔離 Docker サンドボックス + 20 以上の内蔵セキュリティツールを備えた全自主渗透テスト Agent システム |
 | ifixai-ai/iFixAi | 新登場（2026-10-14 Trending 入り、累計約 2.37 万スター） | 120 秒以内に Agent が実際に業務目標を達成しているか（技術的能力だけでなく）を独立監査、EU AI Act/ISO 42001/NIST AI RMF/OWASP LLM Top 10 に対するスコアを算出 |
+| cloudflare/security-audit-skill | 新登場（2026-12-09 に再発表、以前のバージョンは報道によれば累計 8 万スターを突破） | Cloudflare 公式リリース。6 段階・マルチサブ Agent のセキュリティ監査 skill で、Claude Code や Copilot などのコーディング Agent をコードベースのセキュリティ監査担当に変える |
 | knowledge-work-plugins | 新登場（2026-10-08 Trending 入り、累計約 2.73 万スター） | ナレッジワーカー向けのオープンソースプラグインリポジトリ、主に Claude Cowork との併用を想定 |
 | superpowers | 2026-10-01 に再び Trending 入り（日次 +888） | Agentic skills フレームワーク + 開発方法論 |
 | OpenShell（NVIDIA） | 新登場（2026-10-01 Trending 入り、日次 +2,503——当日最も増加速度が速い） | Rust で書かれた自律 AI Agent 向けの「安全でプライベートな」ランタイム——大手ハードウェアベンダーが Agent 実行隔離インフラを自ら提供する事例 |
@@ -71,6 +72,14 @@ Topic 作成時（2026-07）の高スター代表リポジトリ：
 - [Claude Code リポジトリのスターランキング](https://githublb.vercel.app/topic/claude-code)
 
 ## Timeline
+
+### [2026-12-09](/ja/today/2026-12-09)
+
+Cloudflare がオープンソースの **security-audit-skill** を再公開：Claude Code や Copilot などのコーディング Agent を多段階のセキュリティ監査担当に変える、6 段階・マルチサブ Agent のセキュリティ監査 skill で、コードベースのセキュリティスキャンをカバーする；以前のバージョンは報道によれば累計 8 万スターを突破していた。既に取り上げた iFixAi（ビジネス目標の監査）や pentagi/ARTEX（渗透テスト）と合わせて、「Agent でコード/Agent のセキュリティを監査する」という分野でベンダー主導とコミュニティのオープンソースが並行して発展している構図を描いている——インフラベンダー自らがセキュリティ監査 skill を発表することは、この種のツールが純粋なコミュニティプロジェクトから公式ベンダー供給へと移行しつつあることを示唆している（新設された [ai-cybersecurity](/ja/topics/ai-cybersecurity) を参照）。
+
+### [2026-11-25](/ja/today/2026-11-25)
+
+Claude Code に「MCP サーバーから Skill をロードする」公開ベータが追加——MCP サーバー自体が Claude Code 向けに Skill 定義を直接公開できるようになり、Skill の配布経路が「リポジトリ/awesome リスト」から「MCP サーバーと一緒に配布される」形へと拡張された。Skill エコシステムの配布チャネルのさらなる拡大（プロトコル側の詳細は [mcp](/ja/topics/mcp)）。
 
 ### [2026-10-14](/ja/today/2026-10-14)
 

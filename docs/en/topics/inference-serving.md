@@ -36,6 +36,14 @@ Dharma AI's research finds that enterprise-grade AI clusters commonly run at onl
 
 ## Timeline
 
+### [2026-11-24](/en/today/2026-11-24)
+
+Google's November recap: two new 8th-generation TPU SKUs — **TPU 8tx** (hardware-level confidential inference) and **TPU 8i Max** (targeting very large context windows) — join the existing TPU 8t (training) and TPU 8i (real-time inference), continuing the TPU line's path of splitting further by workload characteristic (confidential compute, long context) rather than simply stacking raw compute specs.
+
+### [2026-11-18](/en/today/2026-11-18)
+
+Microsoft Ignite 2026 infrastructure batch reaches GA: **Azure Cobalt 200 VMs** reach GA — Arm Neoverse V3-class, 132 active cores (two 66-core chiplets on TSMC N3), 3MB L2 per core, 192MB L3, 12-channel DDR5, an on-die Azure Integrated HSM, with Microsoft claiming 50%+ better performance than Cobalt 100 and VMs scaling up to 128 vCPUs — this confirms the 10-13 chip-level disclosure landing in the real world, closing the gap between "chip announced" and "actually rentable"; **HorizonDB** reaches GA — Microsoft's new distributed, Postgres-compatible database, the first database product explicitly positioned around "agent workload scale"; **managed GPU node pools for AKS** reach GA, alongside the launch of Foundry-on-AKS.
+
 ### [2026-10-13](/en/today/2026-10-13)
 
 Azure publishes a full infrastructure-stack disclosure: the custom chip Maia 300 delivers 40% more tokens per watt versus leading GPU systems and 7x the rack-scale throughput of Maia 200; the Cobalt 200 CPU improves performance 50%+ over Cobalt 100 and **cuts agent-scenario latency 33%**; on networking, Multipath Reliable Connection scales beyond 100,000 GPUs via a two-tier architecture, and the Optical Compute Interconnect Multi-Source Agreement (OCI MSA) ships as an open spec; on power, an industry shift to 800V DC and the Mt. Diablo high-voltage datacenter architecture; on security, the Tessera Integrated HSM is open-sourced (architecture, specs, protocols, firmware all public). The first time "agent-scenario latency" is put forward as a direct hardware-design metric — a broader version of the same disclosure wave following 10-12's Maia 300 deep-dive, reinforcing that custom-silicon competition keeps sharpening toward serving agent workloads.

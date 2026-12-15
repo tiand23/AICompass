@@ -38,6 +38,22 @@ GPT 系与 Claude、Gemini 构成模型选型的三大主线。OpenAI 的两个�
 
 ## Timeline
 
+### [2026-12-11](/today/2026-12-11)
+
+OpenAI 发布新旗舰 GPT-6.3 Astra：首次在 Responses API 里原生接收音频（以及经新 `video_read` 工具接收视频片段），与文本/图像并列；上下文约 105 万 token（约 92.2 万输入/12.8 万输出），定价与 GPT-6.2 Astra 持平（8/40 美元每百万 token，缓存输入 0.40 美元）；Artificial Analysis Intelligence Index 最高 effort 下约 64.0 分。同日：Responses API 的持久化推理（persistent reasoning）进入 beta，单轮最长支持 24 小时推理连续性——把单轮推理的时间尺度从"分钟级"直接拉到"天级"；`video_read` 让模型自主选择检查视频的哪些片段而非摄入整段；医疗模型配置扩展到 GPT-6.3 Astra/GPT-6.1 Terra/GPT-6 Luna；Admin API 新增按组织/项目级别配置文本水印启用范围的能力。
+
+### [2026-11-17](/today/2026-11-17)
+
+OpenAI 发布 GPT-6.2 Astra（前沿档）与 GPT-6.2 Sol（日常档）：上下文约 105 万 token、最高 12.8 万输出；定价下调约 20%——Astra 8/40 美元每百万 token（缓存输入 0.40 美元，此前 GPT-6 Astra 为 10/50 美元），Sol 2/40 美元（缓存 0.10 美元，与 GPT-6.1 Sol 持平）。**破坏性变更**：这一代模型的工具调用必须经由 Responses API，Chat Completions 的 tool-calling 路径对新模型停止支持——仍停留在旧路径、未迁移的 Agent 框架在切到 6.2 代模型时会直接失效；同时编辑对话前缀时 reasoning 的保留方式、`instructions` 字段处理逻辑均有调整。2 小时/8 小时后台完成窗口进入公测（较标准模式分别降价 30%/40%），Flex 处理模式同步开始淘汰（不再支持新模型）——对成本敏感的批处理使用者是明确的 migration 信号。
+
+### [2026-10-26](/today/2026-10-26)
+
+OpenAI 发布 GPT-6.1 Terra：定位快速低成本，主打视觉推理、computer-use、写作。API 定价 1/5 美元每百万 token（输入/输出，缓存输入 0.05 美元）——是 GPT-6.1 Sol 的一半，约为 GPT-5.6 Terra（2/12 美元）的一半；内部任务基准得分 50.3%（GPT-5.6 Terra 为 21.5%，满 reasoning effort），任务完成速度比 GPT-6 Astra/Sol 快 3 倍以上。上线 ChatGPT Work、Codex 与 API（`gpt-6.1-terra`）；OpenAI 仍建议最难的编码任务用 Sol/Astra——是 GPT-6 系列里第一个明确走"降本增速、牺牲部分上限能力"路线的档位。
+
+### [2026-10-22](/today/2026-10-22)
+
+Decisions API（见 10-06 条目）正式 GA：新增共享输入缓存、问题中支持图片、结构化输入、单次请求最多 400 道问题；定价维持 0.10 美元/百万输入 token。详见 [model-efficiency](/topics/model-efficiency)。
+
 ### [2026-10-06](/today/2026-10-06)
 
 OpenAI Decisions API 开放公测：09-29 DevDay 限量预览的端点向所有开发者开放，GPT-6 Luna 驱动，专注于预定义问题与有限候选答案，比直接走 Responses API 调用 Luna 快至多 10 倍；只按输入 token 计费（$0.10/百万），缓存读写与输出不计费，正式 GA 预计未来几周；与 LangChain Jev、LiquidAI d1 共同构成"决策/判定独立成专门模型品类"的新趋势（详见 [agent-evaluation](/topics/agent-evaluation)）。

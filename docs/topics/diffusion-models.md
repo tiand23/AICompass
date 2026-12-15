@@ -28,6 +28,14 @@
 
 ## Timeline
 
+### [2026-11-05](/today/2026-11-05)
+
+Google 发布 Gemini Omni 1.2 Flash 正式版：原生视频片段长度从 1.1 版的 10 秒延长到 15 秒，视觉一致性增强，支持多轮对话式编辑；官方称价格降低约 30%（第三方口径约 0.07 美元/秒，720p）。通过 Gemini API 与 Google Cloud 提供，Google Vids 内任意 Google 账号每月可免费生成 3 条 15 秒视频——视频生成的"单条时长"持续小步拉长、同时降价，正逐渐复刻图像生成已走过的成本曲线（详见 [gemini-models](/topics/gemini-models)）。
+
+### [2026-11-04](/today/2026-11-04)
+
+OpenAI 发布 GPT-Image-2.6 "Sunburst" 与 "Flare"：新增可调生成复杂度、SVG 矢量图与动态 GIF 输出、基于标注（markup）引导的图像编辑——主流图像生成模型首次原生支持矢量图/动图格式，不必再依赖后处理转换，拓宽了生成结果可直接用于图标/UI 素材/轻量动效场景的范围。
+
 ### [2026-10-06](/today/2026-10-06)
 
 Google 发布 Gemini Nano Banana 2.1：保持 Flash 级速度与成本的图像生成/对话式编辑模型，视觉质量、prompt 遵循度、多轮角色一致性、文字渲染、宽幅/全景画幅生成均有提升——延续"Flash 档高频小步迭代"的打法在图像生成线的应用（详见 [gemini-models](/topics/gemini-models)）。

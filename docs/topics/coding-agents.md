@@ -45,6 +45,22 @@
 
 ## Timeline
 
+### [2026-12-14](/today/2026-12-14)
+
+Claude Code v2.1.347：Plugins API 转为正式版（不再需要 beta header），Enterprise 可经 API 管理插件清单/版本/访问控制；新增 `/eval-builder`（beta）；`CLAUDE_CONFIG_DIR` 环境变量行为发生破坏性变更——设置后不再加载 `~/.claude` 目录下的指令文件，升级前需重新检查指令加载路径。
+
+### [2026-11-30](/today/2026-11-30)
+
+GitHub 官方"规范驱动开发"工具包 spec-kit 11 月初突破约 15 万星（此前约 9.6 万）；Google 官方 chrome-devtools-mcp（给编码 Agent 提供结构化浏览器自动化/调试/性能剖析，而非截图式操作的 MCP 服务器）星标从 3 月约 2.8 万增长到月末约 5~6 万——"结构化调试访问替代截图式 computer-use"这条路线在编码 Agent 场景持续走向成熟，与已收录的 CLI-Anything（GUI 转结构化命令行）同属一个方向在不同场景的延伸（详见 [mcp](/topics/mcp)）。
+
+### [2026-11-16](/today/2026-11-16)
+
+Claude Code v2.1.326 把 11-12 推出的 Code Mode 扩展到 Agent Teams（多 Agent 协作模式），团队模式默认即以 Code Mode 启动，同时收紧沙箱权限（阻止写入凭证文件）；11-23 起进一步扩展到 Bedrock、Vertex AI、Microsoft Foundry 以及 AWS 上的 Claude Platform，不再局限于直连 Claude API——跨三大云平台落地说明 Anthropic 把这个新工具调用范式视为核心能力，而非仅限自家 API 的实验性功能。
+
+### [2026-11-12](/today/2026-11-12)
+
+Claude Code 推出 Code Mode（实验性）：让 Claude 编写一段 JavaScript 代码去调用自己可用的工具，而不是像传统 tool-use 那样一次只发起一个工具调用、等结果、再决定下一步——把多步工具编排从"模型逐轮决策+宿主执行"变成"模型一次性写出完整编排逻辑（循环、条件判断、中间变量）、运行时环境负责执行"，能显著减少多步工具调用场景下的往返轮数与 token 消耗（详见 [deep-agents](/topics/deep-agents)）。
+
 ### [2026-09-29](/today/2026-09-29)
 
 H Company 在 HuggingFace 开源 Holo4：通用计算机使用 Agent 模型（27B 稠密/35B-A3B MoE 两规格，另有更小的 Holotron4 Nano），单一模型自主决定每一步该用 GUI 点击输入、编写运行代码、还是调用 MCP/API 工具；OSWorld 2.0 基准 27B 版本得分 61.7%（对比 Claude Opus 5.5 的 81.8%），用低一到两个数量级的参数量与成本换取接近的实用能力，权重以 BF16/FP8/NVFP4/4-bit GGUF 等多种精度开放。

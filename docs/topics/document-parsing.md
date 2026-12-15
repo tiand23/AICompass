@@ -28,6 +28,7 @@
 
 - 先用自己最难的 20 份文档做解析评测再选型——厂商 demo 都很美，你的表格和扫描件才是真考题。
 - 复杂表格多的场景优先看结构化抽取（schema-based）路线，别在通用解析结果上二次擦屁股。
+- 公开基准排名（ExtractBench Pro、ParseBench 等）衡量的是通用能力，和你自己的文档分布未必一致——条件允许就用 Evaluate 这类基于自有文档构建 ground truth 的工具（或自建等价流程）在真实文档分布上验证，而不是直接照抄榜单结论选型。
 
 ## 推荐学习资料
 
@@ -35,6 +36,30 @@
 - [2026 文档解析 API 排行（LlamaIndex）](https://www.llamaindex.ai/insights/top-document-parsing-apis)
 
 ## Timeline
+
+### [2026-12-09](/today/2026-12-09)
+
+LlamaIndex 为 LlamaParse 推出 Evaluate：让客户用自己的文档（而非公开基准）构建 ground truth 并评分 Parse/Extract 输出——上传文档或用内置样例集，Evaluate 起草 ground truth 供人工复核/锁定，运行时只变动一个变量（档位/配置）并给出预估成本，结果含整体评分、逐文档分数、维度细分与源文件/ground truth/输出差异视图（Extract 另报 Value F1）。把"该用自己的文档测，不要直接信榜单"这条长期最佳实践（见上方最佳实践）做成了自助产品功能。
+
+### [2026-11-12](/today/2026-11-12)
+
+LlamaIndex 发布 ParseBench-2：数据集从 2.1K 扩充到 4.3K 样本、330+ 错误类型、6 个评测维度，引入经人工严重度策略校准的确定性评分；横评 41 套配置（18 个解析器、14 个直接 VLM、9 个开源权重模型）。LlamaParse Agentic Plus 综合第一（89.8 分），但最具体的发现是视觉定位（空间定位）维度——VLM 普遍中位数仅 64.5，专用解析器达 83.8，Agentic Plus 87.5——与上方"空间定位"核心概念里 ParseBench 初代的 8% vs 55-80% 差距一脉相承，证明这条结构性差距在更大规模的第二代基准上依然成立。同时发布支撑 LlamaParse 各档位的 OCRia-1.5 模型家族。
+
+### [2026-10-29](/today/2026-10-29)
+
+LlamaExtract 的 `agentic_plus` 档位新增可变算力设置 `effort: "max"`：对高风险复杂文档以更高分辨率检查、按需加重处理，计费随实际算力浮动。在 ExtractBench Pro 上整体 Value F1 从 77.7 升到 94.3，超长密集页从 12.7 飙升到 95.0（单文档成本从 0.075 美元涨到 4.19 美元）、关系图从 49.3 升到 98.7——是对 10-15 ExtractBench Pro 暴露的长尾掉分问题最直接的产品回应：用"按需加算力"而非整体升级模型来补长尾短板。目前为 Beta。
+
+### [2026-10-28](/today/2026-10-28)
+
+LlamaIndex 提出 Document Parsing Protocol（DPP）v0.1：定义"正确解析"应该长什么样的开放规则集，140 条规则覆盖文本/表格/表单/图表/示意图，每条配示例页面与期望输出，脱胎于 ParseBench 标注指南（多级表头用带 colspan 的 HTML 保留、空白表单字段标 `[blank]`、图表转数值表格、示意图能转 Mermaid 则转否则文字描述、不可读文本标 `[illegible]`）。协议开源在 github.com/run-llama/document_parsing_protocol，可通过 Claude Skill 或 ChatGPT 参考文件直接使用；目前无联合发布方，能否被其他厂商采纳是判断它能否成为行业标准的关键观察点。
+
+### [2026-10-22](/today/2026-10-22)
+
+LlamaIndex 发布 OCRia-1：4B 参数专用视觉语言模型，支撑 LlamaParse，10 万+ 页训练数据（VLM 生成+人工复核+合成生成器）先 SFT 后 RLVR；ParseBench 87.4 分（领先第二名 12.1 分）、olmOCR-bench 83.5、PulseBench-Tab 84.1、fr-bench-pdf2md 72.1，四项基准均第一——4B 规模即可在表格/图表/公式这类难点上大幅超越更大的通用模型，印证"专用小模型碾压通用大模型"效率趋势已渗透到文档解析这个具体赛道（详见 [model-efficiency](/topics/model-efficiency)）。
+
+### [2026-10-15](/today/2026-10-15)
+
+LlamaIndex 发布 ExtractBench Pro：在原 370 篇文档的 ExtractBench 基础上新增 100 篇覆盖 6 类长尾难点（解读规则、自定义术语、条件聚合、关系图、图表/地图、超长单页）的合成文档，并引入"完美 Value F1 文档占比"新指标；30 分钟/文档限时下测试 12 套系统。结果：LlamaExtract 各档 Value F1 比原版基准下降 18.5~47.0 分，暴露"标准基准刷分"与"真实长尾抽取能力"的差距；0.25 美元/页以下 LlamaExtract 仍是成本-性能前沿，编码 Agent（Opus 0.41 美元/页、Astra 0.95 美元/页）分数更高但更贵且常超时——后续 10-29 "Max Effort" 档位正是对这里暴露问题的直接回应。
 
 ### [2026-10-07](/today/2026-10-07)
 

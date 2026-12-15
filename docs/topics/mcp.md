@@ -35,6 +35,22 @@ MCP（Model Context Protocol）：Anthropic 提出的开放协议，标准化 AI
 
 ## Timeline
 
+### [2026-11-30](/today/2026-11-30)
+
+Google 官方 **ChromeDevTools/chrome-devtools-mcp**（给编码 Agent 提供结构化浏览器自动化/调试/性能剖析能力的 MCP 服务器，而非基于截图的浏览器操作）星标从 3 月约 2.8 万持续增长到 11 月末约 5~6 万——代表 MCP 生态里"结构化调试访问替代截图式 computer-use"这条路线在编码 Agent 场景的成熟案例，与 10-14 已收录的 CLI-Anything（GUI 转结构化命令行）是同一思路的延伸（详见 [coding-agents](/topics/coding-agents)）。
+
+### [2026-11-25](/today/2026-11-25)
+
+Claude Code 新增"从 MCP 服务器加载 Skill"公测——MCP 服务器本身现在可以直接暴露 Skill 定义供 Claude Code 使用，把 MCP（工具协议）与 Skill（能力/用法打包）这两条此前相对独立的分发路径打通，减少"工具有了但没人知道怎么组合用"的落差（详见 [agent-skills](/topics/agent-skills)）。
+
+### [2026-11-19](/today/2026-11-19)
+
+LangChain 发布 **LangSmith Tool Gateway** 公测：集中管理 Agent 工具调用背后的凭证、身份与访问权限——支持按 URL 注册任意 MCP 服务器或用内置连接器（Google/Microsoft/Salesforce/GitHub/Linear/Exa/Tavily）；"工具包"把海量工具打包成一个可搜索的 MCP URL；"以用户身份"（Okta/Entra ID）与"以 Agent 身份"两种鉴权模式；拒绝策略与敏感操作审批策略；调用级追踪（不存储敏感载荷）。兼容任意 MCP 客户端，是对 10 月 MCP 生态"安全公告密集、托管服务商退场"等痛点的直接产品回应，也是 12-09 LangSmith Managed Agents 的治理层基础之一（详见 [cloud-agent-platforms](/topics/cloud-agent-platforms)）。
+
+### [2026-10-19](/today/2026-10-19)
+
+**MCP 生态十月震荡**：官方 MCP GitHub 组织 10 月 1-28 日披露 31 个安全公告（含 2 个 MCP Inspector 严重漏洞，已在 1.0.3+ 修复）；GitHub 官方 MCP Server 发布 2.0.0，新增结构化输出/输出 schema；第三方托管服务 Smithery 于 10-31 停止其托管服务。三件事合在一起勾勒出"协议快速扩张、但实现层安全漏洞密度上升、托管商业层尚未成熟"的阶段性特征。
+
 ### [2026-10-14](/today/2026-10-14)
 
 HKUDS/CLI-Anything 登上 GitHub Trending（累计约 5.2 万星）：7 阶段自动化流水线为任意开源 GUI 应用（GIMP、Blender、Inkscape、OBS Studio 等）生成一套带 REPL 模式、JSON 输出、`SKILL.md` 的"Agent 原生"命令行接口——让 Agent 直接下结构化命令、读确定性反馈，而不必靠截图识别界面操作软件；兼容 OpenClaw、Claude Code、Codex 等支持 SKILL 规范的 Agent，统一收纳进 `skills/` 目录。是"Agent 怎么操作为人设计的软件"这个长期痛点的另一条更确定性路线——用结构化 CLI 接口替代计算机使用（computer-use）式的截图+点击（详见 [agent-skills](/topics/agent-skills)）。

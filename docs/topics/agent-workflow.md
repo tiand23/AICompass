@@ -34,6 +34,10 @@ Agent 工作流开发：如何把业务过程表达为"确定性编排 + 模型�
 
 ## Timeline
 
+### [2026-11-16](/today/2026-11-16)
+
+LangChain"From Tasks to Goals"：从编排范式角度看，这篇文章把"有界任务→开放式目标"这一转变的工作流后果讲清楚——纯确定性编排里"任务完成即结束"的模型，换成目标型委派后必须新增能暂停/恢复/等待人类澄清的持久化节点（"澄清收件箱"），以及可中途调整的唤醒/调度机制，而不能再假设一条线性流程图能覆盖全部路径。完整基础设施清单与产品化细节见 [deep-agents](/topics/deep-agents)。
+
 ### [2026-08-17](/today/2026-08-17)
 
 LlamaIndex 分享用 Temporal 持久化工作流重构文档处理调度的实践：Workflow+Activity 模型、信号量 Workflow 做并发控制、失败任务自动从检查点续跑——持久化执行模式在非 Agent 中心场景（大规模文档处理）的具体落地（详见 [document-parsing](/topics/document-parsing)）。

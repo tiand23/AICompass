@@ -45,6 +45,22 @@ Terminal coding agents are the main arena of AI coding tool competition, and the
 
 ## Timeline
 
+### [2026-12-14](/en/today/2026-12-14)
+
+Claude Code v2.1.347: the Plugins API becomes generally available (no longer needs a beta header), letting Claude Enterprise manage plugin inventories, versions, and access control via API; adds `/eval-builder` (beta); the `CLAUDE_CONFIG_DIR` environment variable gets a breaking behavior change — setting it now stops loading instruction files under `~/.claude`, so anyone customizing this variable needs to re-check instruction-loading paths before upgrading.
+
+### [2026-11-30](/en/today/2026-11-30)
+
+GitHub's official "spec-driven development" toolkit, spec-kit, crosses roughly 150K stars in early November (up from about 96K); Google's official chrome-devtools-mcp (an MCP server giving coding agents structured browser automation/debugging/performance profiling, rather than screenshot-based control) grows from about 28K stars in March to 50-60K by month's end — the "structured debugging access replaces screenshot-based computer-use" path keeps maturing in the coding-agent context, an extension of the same direction already seen in CLI-Anything (turning GUIs into structured CLIs) applied to a different scenario (see [mcp](/en/topics/mcp)).
+
+### [2026-11-16](/en/today/2026-11-16)
+
+Claude Code v2.1.326 extends 11-12's Code Mode to Agent Teams (multi-agent collaboration mode), with team mode now defaulting to Code Mode on launch, alongside tightened sandbox permissions (blocking writes to credential files); from 11-23 it further extends to Bedrock, Vertex AI, Microsoft Foundry, and the Claude Platform on AWS, no longer limited to direct Claude API access — landing across all three major clouds signals Anthropic treats this new tool-calling paradigm as a core capability, not an experimental feature limited to its own API.
+
+### [2026-11-12](/en/today/2026-11-12)
+
+Claude Code launches Code Mode (experimental): lets Claude write a piece of JavaScript code to call its available tools, instead of the traditional tool-use pattern of issuing one tool call at a time, waiting for the result, then deciding the next step — turning multi-step tool orchestration from "the model decides turn-by-turn while the host executes" into "the model writes out the complete orchestration logic (loops, conditionals, intermediate variables) once, and the runtime executes it" — a significant reduction in round trips and token consumption for multi-step tool-calling scenarios (see [deep-agents](/en/topics/deep-agents)).
+
 ### [2026-09-29](/en/today/2026-09-29)
 
 H Company open-sources Holo4 on Hugging Face: a generalist computer-use agent model (27B dense / 35B-A3B MoE, plus the smaller Holotron4 Nano), where a single model decides on its own, at each step, whether to click/type on screen, write and run its own code, or call MCP/API tools. On OSWorld 2.0, the 27B variant scores 61.7% (versus 81.8% for Claude Opus 5.5), trading one to two orders of magnitude fewer parameters and cost for near-usable capability; weights published in BF16, FP8, NVFP4, and 4-bit GGUF.

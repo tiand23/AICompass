@@ -36,6 +36,18 @@
 
 ## Timeline
 
+### [2026-12-09](/ja/today/2026-12-09)
+
+Google：Gemini agent と「minis」が Workspace に登場——独立した自律型「Gemini agent」が Enterprise からセルフサービスの Business Standard/Plus/Starter プランへ拡張され、統一された IT/セキュリティ管理コンソールが新たに追加される；「minis」はユーザーが自然言語プロンプトでカスタムの AI 協働者 Agent を作成でき、組織あたり最大 8 個、それぞれ独自の Workspace アカウントを持つ。最も注目すべきは、Gemini agent が Gemini 4 に加えて Anthropic Claude と OpenAI のモデルも呼び出せるようになった点——あるモデルベンダーの中核的なエンタープライズ Agent 製品が、別ベンダーのモデルを呼び出すオプションを標準搭載した初めての事例であり、「エンタープライズ Agent プラットフォーム＝自社モデル優先」というデフォルトの前提を崩すものだ。「Routines」はこれらの Agent をスケジュールまたはイベントトリガーで実行させ、機微な操作には人間の承認ゲートを設ける——「効率優先、リスクのある操作には人間のゲートを」というガバナンスの流れを継続している。
+
+### [2026-12-08](/ja/today/2026-12-08)
+
+LangChain が Cogent Security の事例を公開：10-13 の Orange Business に続き本ナレッジベースが記録する 2 件目の「完全な 3 層構成のエンタープライズ Agent プラットフォーム」事例——今回はサイバーセキュリティ垂直領域。「General Agent」（対話型の調査/報告/起票）に自動化と常駐稼働の「Context Engine」Agent 群を組み合わせ、ほぼ全ての推論を LangSmith 経由でルーティングして Agent/顧客別にコストを帰属させる；週あたり 5 万件超の trace、110 万回のモデル呼び出し、135 万回のツール呼び出しという規模の下、自動化された本番採点器が稼働初週に独立して 3 件の本番問題を捕捉した。セキュリティ能力そのものの観点は新設の [ai-cybersecurity](/ja/topics/ai-cybersecurity) を参照。
+
+### [2026-11-17](/ja/today/2026-11-17)
+
+Microsoft Ignite 2026 がエンタープライズ Agent のガバナンスと知識基盤を一括発表：**Agent 365 Business Analytics**（新機能——すでに GA している Agent 365 の身元/ガバナンス制御プレーンの上に「AI 利用の ERP」層を追加、Cost Management はプレビュー段階）；**Entra Agent Identity** が GA——Agent のための正式なエンタープライズ級の身元/セキュリティオブジェクト；**Copilot Workspaces**（従業員と Agent が共同作業する共有プロジェクト空間）；**Microsoft IQ** が GA——Work IQ、Fabric IQ、Foundry IQ、Web IQ を統合する傘型の知識層で、350 以上のコネクタを備え、Agent に組織全体で共有されるコンテキストを提供；**Foundry IQ** にナレッジグラフ対応（プレビュー）と自社開発の検索モデル「Microsoft Retriever 1」（プレビュー）が追加され、権限を考慮した SharePoint 検索が GA。Microsoft IQ は OpenAI/Anthropic/Google がそれぞれ独自の知識検索機能を発表した後、クラウドベンダーが初めて「企業全体の統一知識コネクタ」を製品横断の基盤に仕立てた事例であり、Entra Agent Identity の GA は「Agent を正式な身元が必要な存在として扱う」ことが概念からエンタープライズ級の製品化へ進んだことを示す（Perception のセキュリティ Agent 群の観点は新設の [ai-cybersecurity](/ja/topics/ai-cybersecurity) を参照）。
+
 ### [2026-10-13](/ja/today/2026-10-13)
 
 LangChain が Orange Business の事例を公開：LangChain/LangSmith を基盤に 3 層構成の企業向け Agent プラットフォーム「Live Intelligence」を構築——Studio（LangSmith Fleet と MCP 対応を含む Agent 開発）、Portal（業務チーム向けエンドユーザーインターフェース）、Console（管理とガバナンス）；ガバナンス層には Agent Registry（バージョン/ライフサイクル管理）と MCP Registry（信頼済みツールと企業コネクタの一元カタログ）を含む；評価は 3 層構成（RAG の品質、ツール選択の正確性とプロンプトインジェクション耐性を含む Agent の行動検証、本番環境の監視）。Orange 社内 12 万人の従業員と、フランス・欧州で 150 社超の顧客に展開済み、同等のインフラを自社構築するには 12〜18 か月を要したはずだと Orange は述べている。「Agent 本番活用事例集」の中でも単発のアプリケーションではなく完全な 3 層プラットフォームアーキテクチャを開示した珍しい事例。

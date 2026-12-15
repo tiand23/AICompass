@@ -34,6 +34,10 @@ Fully autonomous agents remain the minority in 2026 enterprise reality — the m
 
 ## Timeline
 
+### [2026-11-16](/en/today/2026-11-16)
+
+LangChain's "From Tasks to Goals": from an orchestration-paradigm angle, this piece spells out the workflow consequences of the "bounded task → open-ended goal" shift — a purely deterministic orchestration model where "the task ends when it's done" has to gain durable nodes that can pause/resume/wait for human clarification (a "clarification inbox"), plus wake/scheduling mechanisms that can be adjusted mid-run, rather than assuming a single linear flowchart covers every path. The full infrastructure list and productization details live in [deep-agents](/en/topics/deep-agents).
+
 ### [2026-08-17](/en/today/2026-08-17)
 
 LlamaIndex shares its practice of rebuilding document-processing scheduling on Temporal durable workflows: a Workflow+Activity model, a semaphore Workflow for concurrency control, failed jobs automatically resuming from a checkpoint — durable execution landing in a concrete, non-agent-centric scenario (large-scale document processing) (see [document-parsing](/en/topics/document-parsing)).

@@ -2,7 +2,7 @@
 
 ## 简介
 
-Anthropic 的 Claude 模型家族。当前主要档位：旗舰的 Opus 系列（最新 Opus 5）、更高一级的 Mythos 级（最新 Fable 5.1 / Mythos 5.1，位于 Opus 之上，两者同底座、安全护栏级别不同，Fable 面向所有人公开可用，Mythos 仅向受信任访问计划内的美国企业/个人开放）、均衡的 Sonnet 与轻量的 Haiku。可通过 Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry 使用。
+Anthropic 的 Claude 模型家族。当前主要档位：旗舰的 Opus 系列（最新 Opus 5.5）、更高一级的 Mythos 级（最新 Fable 5.2 / Mythos 5.2，位于 Opus 之上，两者同底座、安全护栏级别不同，Fable 面向所有人公开可用，Mythos 仅向通过 Cyber/Life Sciences 验证计划的受信任组织开放）、均衡的 Sonnet 与轻量的 Haiku。可通过 Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry、Google Cloud（Anthropic 自营托管）使用。
 
 ## 为什么重要
 
@@ -36,6 +36,26 @@ Claude 是 Agent 与编码场景的主流模型选择之一。其模型线的每
 - [模型总览](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 ## Timeline
+
+### [2026-12-09](/today/2026-12-09)
+
+Messages API 新增异步工具支持：耗时较长的工具调用可先返回 `status: "running"`，不必让整个请求挂起等待完成——是对同步工具调用模型的基础性补充，覆盖真正耗时的操作（长时间批处理、外部系统审批流程）而不必靠轮询或客户端拆分请求模拟异步。同日 Admin API 新增 IP 白名单管理，Security Center 对企业版转为正式 GA。
+
+### [2026-11-23](/today/2026-11-23)
+
+Claude Opus 4.5 宣布退役，计划 2027-01-22 停止服务，约两个月迁移窗口延续 Sonnet 4.5 退役的节奏。同日 Claude Code 的 Code Mode（见 [coding-agents](/topics/coding-agents) 11-12 条目）扩展到 Bedrock/Vertex/Foundry/AWS 上的 Claude Platform。
+
+### [2026-11-09](/today/2026-11-09)
+
+Claude Fable 5.2 与 Claude Mythos 5.2 发布：定位高于 Opus 5.5 的最高档，Fable 公开可用，Mythos 仍限定通过 Cyber/Life Sciences 验证计划的受信任组织访问。定价维持 8/40 美元每百万 token（输入/输出），快速模式（输出提速最高 2.5 倍）16/80 美元；输出速度比 5.1 代际快约 30%。关键基准：FrontierCode 2.0 得 49.1%（对比 Fable 5.1 的 32.4%、Opus 5.5 的 45.5%、GPT-6 Astra 的 42.8%、Gemini 4 Carbon 的 41.1%）；OSWorld 2.1 得 89.3%；Humanity's Last Exam（带工具）74.2%。在 High effort 下，Fable 5.2 编码得分可追平 Opus 5.5 最佳成绩，成本约为后者一半——effort 分档替代模型选型的策略延续。**破坏性变更**：`prefix_mismatch_behavior` 未设置时失败的前缀检查改为直接 400；旧版 `computer_20251124` 工具在 Bedrock 之外返回 400；Advisor 顾问工具仅接受 Fable/Mythos 5.2 作为被咨询对象；thinking 块跨模型切换会被丢弃；要求 30 天数据留存。
+
+### [2026-10-22](/today/2026-10-22)
+
+Claude 模型上线 Google Cloud（"Claude Models on Google Cloud"）：Anthropic 自营托管，经 GCP Marketplace 计费，区别于此前通过 Vertex AI 的集成方式——延续"多云分发"策略，Bedrock、Vertex AI、Microsoft Foundry 之外的又一条通道（详见 [cloud-agent-platforms](/topics/cloud-agent-platforms)）。
+
+### [2026-10-21](/today/2026-10-21)
+
+Anthropic 发布新 API 主版本 `2026-10-21`，配套全线客户端 SDK 大版本升级——Python 2.0.0、TypeScript 1.0.0、C# 13.0.0、Go 2.0.0、Java 3.0.0、PHP 1.0.0（新增）、Ruby 2.0.0、`ant` CLI 2.0.0，且全部从 MIT 协议改为 Apache 2.0 协议重新授权。Apache 2.0 附带明确专利授权条款，对企业法务合规审查更友好；几乎全语言 SDK 同日跳大版本号，意味着背后有一批跨语言破坏性接口变更，升级前需逐一检查各语言 SDK 的 changelog。
 
 ### [2026-10-09](/today/2026-10-09)
 

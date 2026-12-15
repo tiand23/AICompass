@@ -2,59 +2,75 @@
 
 ## 概要
 
-MCP（Model Context Protocol）：Anthropic が提唱したオープンプロトコル。AI システムが外部ツール・データベース・データソースに接続する方法を標準化する——「AI の USB-C」。Claude、ChatGPT、Cursor など主要プロダクトが対応済みで、ツール接続の事実上の標準。
+MCP（Model Context Protocol）：Anthropic が提唱したオープンプロトコルで、AI システムが外部ツール・データベース・データソースに接続する方法を標準化する——「AI の USB-C」。Claude、ChatGPT、Cursor などの主要プロダクトが既に対応しており、現時点でツール接続の事実上の標準になっている。
 
 ## なぜ重要か
 
-MCP 以前は、AI アプリ × ツールの組み合わせごとにグルーコードが必要だった（M×N 問題）；MCP はこれを M+N に変える——ツール側が MCP Server を一度書けば、対応クライアントすべてから使える。「二層プロトコルスタック」合意の下層でもある：**MCP は縦のツール統合、A2A は横のエージェント連携**。
+MCP 以前は、AI アプリケーションがツールに接続するたびにグルーコードを書く必要があった（M×N 問題）；MCP はこれを M+N に変える——ツール側が MCP Server を一度実装すれば、MCP 対応のすべてのクライアントがそのまま使える。現在は「2 層プロトコルスタック」の下層として定着しつつある：**MCP が縦方向のツール接続を、A2A が横方向の Agent 連携を担う**。
 
 ## コアコンセプト
 
-- **Server / Client アーキテクチャ**：ツール側が MCP Server を実装（tools・resources・prompts の 3 プリミティブを公開）、AI アプリが Client として接続。
-- **トランスポート**：ローカル stdio とリモート HTTP（認証付き可）。リモート MCP がエンタープライズ統合の主形態。
-- **ツール発見と遅延ロード**：クライアントはツール schema を検索・遅延ロードでき、大きなツールセットのコンテキスト圧を緩和。
-- **セキュリティ面**：MCP Server は新しい攻撃面——ツール記述インジェクション、越権アクセス。企業導入では server 許可リストと権限の絞り込みが必要。
-- **帰属の正しさは独立した検証次元である**：MCP Agent が複数のツール呼び出しを組み合わせて回答を構成する場合、従来の事実検証手法（RAGAS faithfulness、MiniCheck など）は「主張が証拠プールのどこかで支持されているか」だけを問い、「出力が引用している出典が実際にそれを支持しているか」は問わない——この「クロスソース混同」という失敗はすり抜けてしまい、「主張された出典」と「実際にルーティングされた出典」を照合する専用の検証が必要になる（ProvenanceGuard のアプローチ、詳細は [agent-evaluation](/ja/topics/agent-evaluation)）。
+- **Server／Client アーキテクチャ**：ツール側が MCP Server を実装し（tools・resources・prompts の 3 種のプリミティブを公開）、AI アプリケーションが Client として接続する。
+- **トランスポート**：ローカルの stdio とリモートの HTTP（認証を載せられる）。リモート MCP がエンタープライズ統合の主な形態。
+- **ツール発見とオンデマンドロード**：クライアントはツールの schema を検索/遅延ロードでき、大規模なツールセットによるコンテキスト消費を緩和できる。
+- **セキュリティ面**：MCP Server は新しい攻撃対象領域——ツール記述へのインジェクション、権限昇格；エンタープライズ導入ではサーバーの許可リスト化と権限の最小化が必要。
+- **出典の正しさは独立した検証軸**：MCP Agent が複数のツール呼び出し結果をつなぎ合わせて回答する場合、従来のファクトチェック手法（RAGAS faithfulness、MiniCheck など）は「その主張が証拠プールのどこかで裏付けられているか」しか判定せず、「引用された具体的な出典が、実際にそれを裏付けている出典と一致しているか」は判定しない。この種の「出典の取り違え」エラーは見逃されてしまうため、「主張された出典」と「実際にルーティングされた出典」を突き合わせる専用の検証が必要になる（ProvenanceGuard 方式、詳細は [agent-evaluation](/ja/topics/agent-evaluation)）。
 
 ## 関連技術
 
-- [a2a](/ja/topics/a2a)（スタックの横方向の層）
+- [a2a](/ja/topics/a2a)（プロトコルスタックの横方向レイヤー）
 - [agent-skills](/ja/topics/agent-skills)（MCP はツールを繋ぎ、skill は使い方を積む）
-- [agent-frameworks](/ja/topics/agent-frameworks)（主要フレームワークは MCP を内蔵）
-- [agentic-safety](/ja/topics/agentic-safety)（ツール権限はエージェント安全の核心）
+- [agent-frameworks](/ja/topics/agent-frameworks)（主要フレームワークは既に MCP 対応を内蔵）
+- [agentic-safety](/ja/topics/agentic-safety)（ツール権限は Agent 安全性の核心）
 
 ## ベストプラクティス
 
-- 企業内では「少数精鋭」の MCP Server を優先：1 ドメイン 1 server、権限は最小化——社内 API を一気に全公開するより良い。
-- MCP Server は本番サービスとして扱う：認証・監査ログ・レート制限は必須。
+- 企業内ではまず「少数精鋭」な MCP Server を構築する：1 ドメインに 1 サーバー、権限は最小限に収める——社内 API を一度に全部公開するより優れている。
+- MCP Server は本番サービスとして扱う：認証・監査ログ・レート制限のどれも欠かせない。
 
 ## 推奨学習リソース
 
 - [MCP 公式ドキュメント](https://modelcontextprotocol.io/)
-- [6 大エージェントプロトコルガイド（MindStudio）](https://www.mindstudio.ai/blog/six-agent-protocols-ai-builders-2026)
+- [6 大 Agent プロトコルガイド（MindStudio）](https://www.mindstudio.ai/blog/six-agent-protocols-ai-builders-2026)
 
 ## Timeline
 
+### [2026-11-30](/ja/today/2026-11-30)
+
+Google 公式の **ChromeDevTools/chrome-devtools-mcp**（コーディング Agent に構造化されたブラウザ自動化/デバッグ/パフォーマンスプロファイリング機能を提供する MCP サーバーで、スクリーンショットベースのブラウザ操作ではない）のスター数が 3 月の約 2.8 万から 11 月末には約 5〜6 万まで着実に増加——MCP エコシステムにおける「構造化されたデバッグアクセスがスクリーンショット式の computer-use に置き換わる」という流れがコーディング Agent シナリオで成熟した事例であり、10-14 で紹介済みの CLI-Anything（GUI を構造化 CLI に変換）と同じ発想の延長線上にある（詳細は [coding-agents](/ja/topics/coding-agents)）。
+
+### [2026-11-25](/ja/today/2026-11-25)
+
+Claude Code に「MCP サーバーから Skill をロードする」公開ベータが追加——MCP サーバー自体が Claude Code 向けに Skill 定義を直接公開できるようになり、MCP（ツールプロトコル）と Skill（能力/使い方のパッケージ）というこれまで比較的独立していた 2 つの配布経路を繋いだ。「ツールはあるが組み合わせ方が分からない」というギャップを減らす（詳細は [agent-skills](/ja/topics/agent-skills)）。
+
+### [2026-11-19](/ja/today/2026-11-19)
+
+LangChain が **LangSmith Tool Gateway** を公開ベータで提供：Agent のツール呼び出しの背後にある認証情報・アイデンティティ・アクセス権限を一元管理する——URL で任意の MCP サーバーを登録、または組み込みコネクタ（Google/Microsoft/Salesforce/GitHub/Linear/Exa/Tavily）を使用；「ツールキット」で大量のツールを 1 つの検索可能な MCP URL にまとめる；「ユーザーとして」（Okta/Entra ID 経由）と「Agent として」の 2 種類の認証モード；拒否ポリシーと機微操作の承認ポリシー；呼び出し単位のトレーシング（機微なペイロードは保存しない）。任意の MCP クライアントと互換性があり、10 月の MCP エコシステムの課題（セキュリティ勧告の集中、ホスティング事業者の撤退など）への直接的な製品的回答であり、12-09 の LangSmith Managed Agents のガバナンス層の基盤の 1 つでもある（詳細は [cloud-agent-platforms](/ja/topics/cloud-agent-platforms)）。
+
+### [2026-10-19](/ja/today/2026-10-19)
+
+**MCP エコシステムの 10 月の激動**：MCP 公式 GitHub 組織が 10 月 1〜28 日に 31 件のセキュリティ勧告を公開（MCP Inspector の重大な脆弱性 2 件を含み、1.0.3+ で修正済み）；GitHub 公式の MCP Server が 2.0.0 をリリースし、構造化出力/出力 schema を追加；サードパーティのホスティングサービス Smithery が 10-31 にホスト型サービスを終了。この 3 つの出来事は合わさって、「プロトコルは急速に拡大しているが、実装層のセキュリティ脆弱性の密度が上昇しており、ホスティングのビジネス層はまだ成熟していない」という段階的な特徴を描き出している。
+
 ### [2026-10-14](/ja/today/2026-10-14)
 
-HKUDS/CLI-Anything が GitHub Trending 入り（累計 5.2 万スター）：7 段階の自動化パイプラインが、任意のオープンソース GUI アプリ（GIMP、Blender、Inkscape、OBS Studio など）向けに「Agent ネイティブ」な CLI（REPL モード、JSON 出力、`SKILL.md` ファイル）を生成——Agent がスクリーンショットから UI を認識する代わりに構造化コマンドを発行し確定的なフィードバックを読み取れるようにする；OpenClaw、Claude Code、Codex など SKILL 仕様に対応した Agent と互換性があり、`skills/` ディレクトリに統一される。「Agent が人間向けに作られたソフトウェアをどう操作するか」という長年の課題に対する、computer-use のスクリーンショット＋クリック方式に代わるもう一つの確定的な解法（詳細は [agent-skills](/ja/topics/agent-skills)）。
+HKUDS/CLI-Anything が GitHub Trending 入り（累計約 5.2 万スター）：任意のオープンソース GUI アプリ（GIMP、Blender、Inkscape、OBS Studio など）向けに、REPL モード・JSON 出力・`SKILL.md` を備えた「Agent ネイティブ」な CLI を生成する 7 段階自動化パイプライン——Agent がスクリーンショットから UI を認識する代わりに構造化コマンドを発行し、確定的なフィードバックを読めるようにする；OpenClaw、Claude Code、Codex など SKILL 仕様に対応した Agent と互換性があり、`skills/` ディレクトリに統一されている。「Agent が人間向けに作られたソフトウェアをどう操作するか」という長年の課題に対する、より確定的なもう 1 つの道筋——スクリーンショット+クリック型の computer-use を構造化 CLI インターフェースで置き換える（詳細は [agent-skills](/ja/topics/agent-skills)）。
 
 ### [2026-10-09](/ja/today/2026-10-09)
 
-`rea`（MCP server + CLI）が 1 日で +54,706 スター急増、2 日間で累計約 18.6 万——Ghidra や IDA Pro などの専門的な逆向工程ツールを MCP 経由でコーディング Agent の背後に接続し、ネイティブバイナリ/Electron/.NET/APK/Web サイトを解析、ソースコードなしに機能の実装を説明し証拠チェーンと再現手順で裏付ける。MCP が「データソース/API」だけでなく「専門ツールチェーン」を Agent の背後に接続する高熱度の事例（詳細は [agent-skills](/ja/topics/agent-skills)）。
+`rea`（MCP server + CLI）が 1 日で +54,706 スター急増、2 日間で累計約 18.6 万に到達——Ghidra や IDA Pro といった専門的な逆向工程ツールをコーディング Agent の背後に接続し、ソースコードなしにネイティブバイナリ/Electron/.NET/APK/Web サイトを解析し、機能の実装を証拠チェーンと再現手順付きで説明する。MCP が「データソース/API」だけでなく「専門的なツールチェーン」を Agent に接続する高熱度の事例（詳細は [agent-skills](/ja/topics/agent-skills)）。
 
 ### [2026-09-29](/ja/today/2026-09-29)
 
-論文が ProvenanceGuard を提案：安定したツール ID・出典 ID・生の出力を含む MCP のトレース記録を入力とし、回答を原子的な主張に分解し、それぞれを対応する出典の証拠にルーティングして支持度を検証し、「主張されている出典」と「実際にルーティングされた出典」を比較、主張ごとの判定と全体としての許可/拒否の結論を出力する——「引用が正しいか」を独立した検証次元として体系化した初めての手法で、この盲点は MCP Agent の普及とともに拡大していく（詳細は [agent-evaluation](/ja/topics/agent-evaluation)）。
+ある論文が ProvenanceGuard を提案：安定したツール ID/出典 ID/生の出力を伴う MCP の呼び出し記録を入力とし、回答を原子的な主張に分解し、それぞれを裏付けるべき具体的な証拠にルーティングした上で、「主張された出典」と「実際にルーティングされた出典」が一致しているかを照合する——各主張ごとの判定と全体の合格/ブロック結論を出力する。「引用が正しい出典を指しているか」を独立した検証軸として体系化した初めての手法であり、MCP の普及によってこれまで見過ごされてきたこの盲点が拡大することになる（詳細は [agent-evaluation](/ja/topics/agent-evaluation)）。
 
 ### [2026-08-29](/ja/today/2026-08-29)
 
-three.ws がオープンソース化：公式レジストリに 72 の MCP サーバーを含み、「マルチサーフェス配信」能力の一環として、同じ Agent インスタンス（3D 具身化とオンチェーン決済アイデンティティを含む）を任意の MCP クライアントから直接利用できるようにしている——分配層における MCP の大規模な応用例だ（詳細は [agent-frameworks](/ja/topics/agent-frameworks)）。
+three.ws がオープンソース化：公式レジストリには 72 の MCP server が含まれ、「マルチエンドポイント配布」機能の一環となっている——同一の Agent インスタンス（3D の身体性とオンチェーン決済アイデンティティを含む）を MCP クライアント経由で直接利用できるようにする、MCP プロトコルの配布層における大規模な適用事例（詳細は [agent-frameworks](/ja/topics/agent-frameworks)）。
 
 ### [2026-08-03](/ja/today/2026-08-03)
 
-Agent-Reach が Trending 入り（日次 +659、累計 64.7k）：MCP のプロトコル化と相互補完の「CLI 能力レイヤー」路線——既存 CLI ツールの再利用 + 主要メソッド/フォールバックリストのルーティングで、アンチスクレイピングと API 変更下のツール可用性を運用する。
+Agent-Reach が Trending 入り（日次 +659、累計 6.47 万）：MCP のプロトコルベースのアプローチを補完する「CLI 能力層」路線——既存の CLI ツールの再利用 + 主要手法/フォールバックリストによるルーティングで、アンチスクレイピングやインターフェース変更の中でもツールの可用性運用を解決する。
 
 ### 2026-07-28
 
-Topic 作成。現状：MCP はツール接続の事実上の標準となり、主要クライアント（Claude/ChatGPT/Cursor）とフレームワークが全面対応；「MCP+A2A 二層スタック」が企業エージェントアーキテクチャのデフォルトに。
+Topic 作成。現状：MCP はツール接続の事実上の標準となり、主要クライアント（Claude/ChatGPT/Cursor）と主要フレームワークが全面的に対応；「MCP+A2A の 2 層スタック」がエンタープライズ Agent アーキテクチャのデフォルトになっている。

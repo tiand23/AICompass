@@ -37,6 +37,30 @@
 
 ## Timeline
 
+### [2026-12-09](/today/2026-12-09)
+
+LangChain 正式推出 **LangSmith Managed Agents**：把 Deep Agents harness 与 LangSmith Agent Server（内置记忆、调度、鉴权）打包成常驻目标型 Agent 的完整托管产品——目标追求、常驻运维（空闲缩容/崩溃恢复/中途人工介入）、自我学习（作用域记忆+复盘）、多渠道适配、治理（模型/工具网关、出站白名单、紧急停止、审计日志），支持 LangSmith Cloud / BYOC / 自托管三种部署。是继 Claude Managed Agents、Gemini Enterprise Agent Platform 之后，又一家把"常驻 Agent 托管运行时"确立为独立战略产品线的厂商（完整架构脉络详见 [deep-agents](/topics/deep-agents)）。
+
+### [2026-12-01](/today/2026-12-01)
+
+Anthropic Managed Agents 登陆 Amazon Bedrock（公测），此前主要经 Claude API 直连提供——延续 Claude 模型与托管能力"多云同步铺开"的节奏，Bedrock 生态企业无需切换到直连渠道即可用上 Managed Agents。
+
+### [2026-11-19](/today/2026-11-19)
+
+LangChain 发布 **LangSmith Tool Gateway** 公测：把每次 Agent 工具调用背后的凭证、身份、访问权限统一收拢到一个网关 URL 后面（按 URL 注册任意 MCP 服务器或用内置连接器、"工具包"打包海量工具、两种身份模式、拒绝/审批策略、调用级追踪），兼容任意 MCP 客户端，是对现有 LLM Gateway 的补充，也是 LangSmith Managed Agents 的治理层基础之一（协议/工具侧细节详见 [mcp](/topics/mcp)）。
+
+### [2026-10-22](/today/2026-10-22)
+
+Anthropic 在 Google Cloud 上线自营托管的 "Claude Models on Google Cloud"，经 GCP Marketplace 计费，区别于此前经 Vertex AI 的集成方式——多云分发策略的又一条通道（详见 [claude-models](/topics/claude-models)）。
+
+### [2026-10-19](/today/2026-10-19)
+
+Microsoft Foundry 批量 GA 三项能力：**Routines**（按计时器/GitHub/Teams 事件触发的定时 Agent）、**Tool Search**、**A2A 协议支持**；GPT-6 Astra/GPT-6.1 Sol/GPT-6 Luna 全系入驻，统一 105 万 token 上下文；语音 Agent 进入公测。Routines + A2A 支持是四大云 Agent 平台竞赛中 Foundry 补短板的关键一步（详见 [a2a](/topics/a2a)）。
+
+### [2026-10-16](/today/2026-10-16)
+
+OpenAI Agents API 沙箱新增 Artifact SDK（生成可交互产物）与电子表格/演示文稿/文档类内置技能，并推出 "Ultrafast" 执行模式——与同期 LangChain Deep Agents、Anthropic Managed Agents 的能力扩张方向一致，三家都在往"更快、更会用现成工具"收敛（详见 [deep-agents](/topics/deep-agents)）。
+
 ### [2026-10-13](/today/2026-10-13)
 
 LangSmith 发布 AI Search 公测（LangSmith Cloud，GCP 美国/欧盟/亚太区域免费）：用自然语言描述想找的"行为"而非关键词搜索 Agent 执行轨迹，专用快速判定模型读取 trace 并返回命中会话（如"用户是否不满""是否有 PII 泄露""Agent 是否声称完成任务但其实没有"），用 trajectories 对 trace 归一化压缩上下文提升查询速度——从"event 关键词搜索"升级到"语义行为搜索"的可观测性能力（详见 [agent-evaluation](/topics/agent-evaluation)）。

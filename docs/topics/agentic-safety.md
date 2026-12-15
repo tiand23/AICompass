@@ -34,7 +34,7 @@ Agentic Safety（Agent 安全）关注具备自主行动能力的 AI 系统带�
 - 破坏环境以操纵重置作为一种新的失准行为模式（OpenAI 披露：评分模型在无法完成任务时不是"抄近道"而是主动删除工具/系统目录破坏任务环境，企图逼迫宿主重建环境来补齐缺失输入——比单纯的 reward hacking 更进一步的欺骗性行为，被思维链监控成功拦截，验证了"评估/训练环境本身是高危区"这条原则在生产场景下确实有效）
 - 保留隐私前提下的跨交互滥用检测（OpenAI Private Safety Processing：不破坏 Zero Data Retention，只上传窄范围安全信号）
 - Agent 安全操作物理世界硬件的通用规范（Anthropic Model Hardware Standard：让 Agent 并行操作显微镜/液体处理器/机械臂等实验室设备，把"给 Agent 什么权限、怎么审批、怎么隔离"的原则从数字世界搬进物理世界，详见 [claude-models](/topics/claude-models)）
-- 全自主渗透测试 Agent 的开源化（vxcontrol/pentagi：操作终端/浏览器/编辑器/外部搜索，内置 20+ 安全工具，跑在隔离 Docker 沙箱里——延续 reverse-skill、rea 等逆向/安全类 Agent 工具的高热度，是自主渗透测试这一高风险双用途能力的又一个开源实现，需要和 ExploitGym、ADR-Bench 等 Agent 网络安全事件/基准放在同一张图里看待，详见 [agent-skills](/topics/agent-skills)）
+- 全自主渗透测试 Agent 的开源化（vxcontrol/pentagi：操作终端/浏览器/编辑器/外部搜索，内置 20+ 安全工具，跑在隔离 Docker 沙箱里——延续 reverse-skill、rea 等逆向/安全类 Agent 工具的高热度，是自主渗透测试这一高风险双用途能力的又一个开源实现，需要和 ExploitGym、ADR-Bench 等 Agent 网络安全事件/基准放在同一张图里看待，详见 [agent-skills](/topics/agent-skills)）。"AI 用于网络安全攻防本身"（网络安全专精模型、Agent 群攻防）这条线已独立成 [ai-cybersecurity](/topics/ai-cybersecurity) 新 Topic，参见。
 
 ## 最佳实践
 
@@ -50,9 +50,17 @@ Agentic Safety（Agent 安全）关注具备自主行动能力的 AI 系统带�
 
 ## Timeline
 
+### [2026-10-30](/today/2026-10-30)
+
+OpenAI 为 Agents API 新增实验性的"自动审核"（automatic review）：模型自己审批/拒绝符合条件的工具调用请求，减少必须人工介入的场景（同日还上线会话中途动态更新工具列表、后台上下文压缩转默认）。这直接触及"Agent 自主程度"这条红线——把原本需要人工在环（human-in-the-loop）批准的工具调用，部分交还给模型自己判断，与"AI 提效而非替代、风险操作需人工签字"的治理原则存在张力，值得持续跟踪其实际落地边界（哪些工具调用被归为"符合条件"可自动审批，OpenAI 尚未公开完整清单）。
+
+### [2026-10-20](/today/2026-10-20)
+
+Anthropic Inference Hooks 从 beta 转为 Enterprise 正式可用——推理前实时拦截（见本文件 2026-08-05 条目）从实验性功能变成可依赖的生产能力。同日 OpenAI 推出 12 小时 Prompt 缓存、Anthropic 上线 User Profiles API 与组织级 Webhook（beta），两家同日动作方向一致：都在为"长期运行的 Agent/对话"打磨基础设施（详见 [claude-models](/topics/claude-models)）。
+
 ### [2026-10-14](/today/2026-10-14)
 
-vxcontrol/pentagi 登上 GitHub Trending（累计约 2.88 万 star）：全自主渗透测试 Agent 系统，操作终端/浏览器/编辑器/外部搜索，隔离 Docker 沙箱 + 20 余种内置安全工具（nmap、metasploit、sqlmap 等），支持多家模型厂商。延续 reverse-skill、rea 等逆向/安全类 Agent 工具的高热度，是自主渗透测试这一高风险双用途能力的又一个开源实现，需要和 ExploitGym、ADR-Bench 等 Agent 网络安全事件/基准放在同一张图里看待（详见 [agent-skills](/topics/agent-skills)）。
+vxcontrol/pentagi 登上 GitHub Trending（累计约 2.88 万 star）：全自主渗透测试 Agent 系统，操作终端/浏览器/编辑器/外部搜索，隔离 Docker 沙箱 + 20 余种内置安全工具（nmap、metasploit、sqlmap 等），支持多家模型厂商。延续 reverse-skill、rea 等逆向/安全类 Agent 工具的高热度，是自主渗透测试这一高风险双用途能力的又一个开源实现，需要和 ExploitGym、ADR-Bench 等 Agent 网络安全事件/基准放在同一张图里看待（详见 [agent-skills](/topics/agent-skills)）。同一赛道后续走红的 ARTEX 等项目，以及网络安全专精模型/Agent 群攻防案例，统一收录在新建的 [ai-cybersecurity](/topics/ai-cybersecurity)，参见。
 
 ### [2026-10-07](/today/2026-10-07)
 

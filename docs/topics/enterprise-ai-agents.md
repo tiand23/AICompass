@@ -36,6 +36,18 @@
 
 ## Timeline
 
+### [2026-12-09](/today/2026-12-09)
+
+Google：Gemini agent 与 "minis" 登陆 Workspace——独立的"Gemini agent"从企业版扩展到自助式的 Business Standard/Plus/Starter 套餐，新增统一 IT/安全管理控制台；"minis" 让用户用自然语言 prompt 创建自定义 AI 协作者 Agent，每个组织最多 8 个，各自拥有独立 Workspace 账号。最值得注意的是，Gemini agent 现在除了 Gemini 4 之外，也可以调用 Anthropic Claude 与 OpenAI 的模型——这是三大模型厂商生态里第一次出现"厂商 A 的核心办公 Agent 产品直接内置调用厂商 B/C 模型"的选项，打破了"企业 Agent 平台=自家模型优先"的默认预期。"Routines" 让这些 Agent 按计划/事件触发运行，敏感操作设有人工审批关卡——延续"效率优先、风险操作留人工关卡"的治理思路。
+
+### [2026-12-08](/today/2026-12-08)
+
+LangChain 发布 Cogent Security 案例：继 10-13 Orange Business 之后本知识库收录的第二个"完整三层企业 Agent 平台"案例，这次是网络安全垂直领域——"General Agent"（对话式调查/报告/开工单）+ 自动化 + 持续运行的"Context Engine" Agent 群，几乎全部推理经 LangSmith 路由以按 Agent/客户做成本归因；每周 5 万+ trace、110 万次模型调用、135 万次工具调用的规模下，自动化生产评分器一周内独立抓出 3 个生产问题。安全能力本身的角度详见新建的 [ai-cybersecurity](/topics/ai-cybersecurity)。
+
+### [2026-11-17](/today/2026-11-17)
+
+Microsoft Ignite 2026 发布一批企业 Agent 治理与知识基础设施：**Agent 365 Business Analytics**（新，在已 GA 的 Agent 365 身份/治理控制面之上新增"AI 用量 ERP"层，Cost Management 进入预览）；**Entra Agent Identity** 转 GA——为 Agent 建立正式的企业级身份/安全对象；**Copilot Workspaces**（员工与 Agent 共享协作的项目空间）；**Microsoft IQ** 转 GA——统一 Work IQ、Fabric IQ、Foundry IQ、Web IQ 的知识层伞状产品，350+ 连接器，给 Agent 提供全组织共享上下文；**Foundry IQ** 新增知识图谱支持（预览）与自研检索模型"Microsoft Retriever 1"（预览），SharePoint 权限感知检索转 GA。Microsoft IQ 是继 OpenAI/Anthropic/Google 各自推出知识库检索能力之后，云厂商第一次把"企业全量知识连接器"做成跨产品线的统一底座；Entra Agent Identity GA 标志着"把 Agent 当作需要正式身份的实体"从概念走向企业级产品化（安全 Agent 群 Perception 的角度详见新建的 [ai-cybersecurity](/topics/ai-cybersecurity)）。
+
 ### [2026-10-13](/today/2026-10-13)
 
 LangChain 发布 Orange Business 案例：基于 LangChain/LangSmith 构建三层架构企业 Agent 平台"Live Intelligence"——Studio（Agent 开发环境，含 LangSmith Fleet 与 MCP 支持）、Portal（面向业务团队的终端用户界面）、Console（管理与治理）；治理层含 Agent Registry（版本/生命周期管理）、MCP Registry（受信任工具与企业连接器的集中目录）；评估分三层（RAG 质量、Agent 行为校验含工具选择准确率与提示注入抵抗力、生产监控）；已覆盖 Orange 内部 12 万员工、法国与欧洲 150+ 客户，官方称自建同等基础设施需 12-18 个月。是"Agent 生产化案例库"里少见的披露完整三层平台架构（开发/使用/治理分离）而非单点应用的案例。

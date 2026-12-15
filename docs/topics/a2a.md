@@ -32,6 +32,10 @@ A2A（Agent-to-Agent Protocol）：Google 主导的 Agent 间协作开放协议�
 
 ## Timeline
 
+### [2026-10-19](/today/2026-10-19)
+
+Microsoft Foundry 批量 GA 更新中正式加入 A2A 协议支持，与 Routines（定时 Agent）、Tool Search 同批上线——继 Google 自家平台原生支持之后，A2A 进一步渗透进另一家主要云厂商的托管 Agent 平台默认能力集，是"50+ 厂商站队"从公告转向平台层真正落地的一个具体样本（详见 [cloud-agent-platforms](/topics/cloud-agent-platforms)）。
+
 ### 2026-07-28
 
 建档。现状：50+ 厂商站队，AP2 支付扩展发布，与 MCP 的双层栈成为架构共识；协议收敛话题（A2A/ACP 等）是 2026 年的进行时。

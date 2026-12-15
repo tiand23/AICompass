@@ -48,6 +48,7 @@ High-star representative repos at topic creation (2026-07):
 | HKUDS/CLI-Anything | New (hit Trending 2026-10-14, ~52k stars total) | A 7-phase automated pipeline generating an agent-native CLI (REPL+JSON+SKILL.md) for any GUI software, now unified under a `skills/` directory |
 | vxcontrol/pentagi | New (hit Trending 2026-10-14, ~28.8k stars total) | A fully autonomous penetration-testing agent system with an isolated Docker sandbox + 20+ built-in security tools |
 | ifixai-ai/iFixAi | New (hit Trending 2026-10-14, ~23.7k stars total) | Independently audits in under 120 seconds whether an agent is actually doing what it's supposed to (not just whether it's technically capable), scoring against the EU AI Act/ISO 42001/NIST AI RMF/OWASP LLM Top 10 |
+| cloudflare/security-audit-skill | New (re-launched 2026-12-09; the prior version reportedly topped 80k stars) | Official Cloudflare release: a 6-phase, multi-sub-agent security-audit skill that turns coding agents like Claude Code/Copilot into codebase security auditors |
 | knowledge-work-plugins | New (hit Trending 2026-10-08, ~27.3k stars total) | An open-source plugin repo for knowledge workers, mainly for use with Claude Cowork |
 | superpowers | Back on Trending 2026-10-01 (+888/day) | Agentic skills framework + development methodology |
 | OpenShell (NVIDIA) | New (hit Trending 2026-10-01, +2,503/day — the fastest riser that day) | A "safe, private" runtime for autonomous AI agents, written in Rust — a major hardware vendor shipping agent-execution-isolation infrastructure directly |
@@ -71,6 +72,14 @@ High-star representative repos at topic creation (2026-07):
 - [Claude Code repos star leaderboard](https://githublb.vercel.app/topic/claude-code)
 
 ## Timeline
+
+### [2026-12-09](/en/today/2026-12-09)
+
+Cloudflare re-releases the open-source **security-audit-skill**: a 6-phase, multi-sub-agent security-audit skill that turns coding agents like Claude Code and Copilot into multi-phase security auditors covering codebase security scanning; the prior version reportedly topped 80K stars. Alongside the already-tracked iFixAi (business-goal auditing) and pentagi/ARTEX (penetration testing), it rounds out a landscape where "using agents to audit agent/code security" is developing in parallel through both vendor-led releases and community open source — an infrastructure vendor shipping a security-audit skill directly suggests this category of tool is moving from pure community projects toward official vendor supply (see the newly created [ai-cybersecurity](/en/topics/ai-cybersecurity)).
+
+### [2026-11-25](/en/today/2026-11-25)
+
+Claude Code adds "load Skills from MCP servers" in public beta — an MCP server can now directly expose Skill definitions for Claude Code to use, extending Skill distribution from "repos/awesome-lists" to "bundled with an MCP server," another expansion of the Skill ecosystem's distribution channels (see [mcp](/en/topics/mcp) for the protocol-side detail).
 
 ### [2026-10-14](/en/today/2026-10-14)
 

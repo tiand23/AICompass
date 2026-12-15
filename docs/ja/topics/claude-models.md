@@ -2,7 +2,7 @@
 
 ## 概要
 
-Anthropic の Claude モデルファミリー。現在の主なティア：フラッグシップの Opus 系（最新は Opus 5）、Opus の上位に位置する Mythos クラス（最新は Fable 5.1 / Mythos 5.1。両者は同一の基盤モデルだが安全対策のレベルが異なり、Fable は全ユーザー向けに一般提供、Mythos は Anthropic の信頼済みアクセスプログラムに参加する米国企業/個人限定）、バランス型の Sonnet、軽量の Haiku。Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry から利用できる。
+Anthropic の Claude モデルファミリー。現在の主なティア：フラッグシップの Opus 系（最新は Opus 5.5）、Opus の上位に位置する Mythos クラス（最新は Fable 5.2 / Mythos 5.2。両者は同一の基盤モデルだが安全対策のレベルが異なり、Fable は全ユーザー向けに一般提供、Mythos は Cyber/Life Sciences 検証プログラムで認証された信頼済み組織限定）、バランス型の Sonnet、軽量の Haiku。Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry、Google Cloud（Anthropic 自社運営のホスティング）から利用できる。
 
 ## なぜ重要か
 
@@ -36,6 +36,26 @@ Claude はエージェントとコーディング用途における主流のモ�
 - [モデル概要](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 ## Timeline
+
+### [2026-12-09](/ja/today/2026-12-09)
+
+Messages API が非同期ツール対応を追加：時間のかかるツール呼び出しはまずリクエスト全体を保留するのではなく `status: "running"` を返せるようになった——同期的なツール呼び出しモデルへの基本的な拡張で、本当に時間のかかる処理（長時間バッチ処理、外部システムの承認フローなど）をポーリングやクライアント側でのリクエスト分割を使って疑似的に非同期化する必要がなくなる。同日 Admin API に IP 許可リスト管理が追加、Security Center がエンタープライズ向けに正式 GA に。
+
+### [2026-11-23](/ja/today/2026-11-23)
+
+Claude Opus 4.5 の退役を発表、2027-01-22 にサービス終了——Sonnet 4.5 の退役時と同様、約 2 か月の移行期間というペースを踏襲。同日、Claude Code の Code Mode（[coding-agents](/ja/topics/coding-agents) の 11-12 の項目を参照）が Bedrock/Vertex/Foundry/AWS 上の Claude Platform に拡大。
+
+### [2026-11-09](/ja/today/2026-11-09)
+
+Claude Fable 5.2 と Claude Mythos 5.2 が登場：Opus 5.5 の上位に位置づけられ、Fable は一般提供、Mythos は引き続き Cyber/Life Sciences 検証プログラムで認証された信頼済み組織限定。価格は 100 万トークンあたり $8/$40 を維持；fast mode（出力最大 2.5 倍高速化）は $16/$80。出力速度は 5.1 世代より約 30% 向上。主要ベンチマーク：FrontierCode 2.0 で 49.1%（Fable 5.1 の 32.4%、Opus 5.5 の 45.5%、GPT-6 Astra の 42.8%、Gemini 4 Carbon の 41.1% と比較）；OSWorld 2.1 で 89.3%；Humanity's Last Exam（ツールあり）で 74.2%。High effort では、Fable 5.2 のコーディングスコアが Opus 5.5 の最高成績に匹敵し、コストは約半分——モデル切り替えではなく effort ティアで選択するという戦略の継続。**破壊的変更**：`prefix_mismatch_behavior` が未設定の場合、失敗したプレフィックスチェックは直接 400 を返すようになった；旧版の `computer_20251124` ツールは Bedrock 以外では 400 を返す；Advisor ツールは Fable/Mythos 5.2 のみを相談対象として受け付ける；thinking ブロックはモデル切り替えをまたいで破棄される；30 日間のデータ保持が必須。
+
+### [2026-10-22](/ja/today/2026-10-22)
+
+Claude モデルが Google Cloud に登場（「Claude Models on Google Cloud」）：Anthropic 自社運営のホスティングで、GCP Marketplace 経由で課金される。これまでの Vertex AI 経由の統合とは別物——Bedrock、Vertex AI、Microsoft Foundry に続く「マルチクラウド展開」戦略のもう一つのチャネル（詳細は [cloud-agent-platforms](/ja/topics/cloud-agent-platforms)）。
+
+### [2026-10-21](/ja/today/2026-10-21)
+
+Anthropic が新しい API メジャーバージョン `2026-10-21` を発表、全クライアント SDK のメジャーバージョンアップが同時に実施された——Python 2.0.0、TypeScript 1.0.0、C# 13.0.0、Go 2.0.0、Java 3.0.0、PHP 1.0.0（新規）、Ruby 2.0.0、`ant` CLI 2.0.0——いずれも MIT ライセンスから Apache 2.0 へ再ライセンスされた。Apache 2.0 には明示的な特許許諾条項があり、企業の法務レビューに有利；ほぼ全言語の SDK が同日にメジャーバージョンを上げたということは、背後に複数言語にまたがる破壊的なインターフェース変更があることを意味し、アップグレード前に各言語 SDK の changelog を個別に確認する必要がある。
 
 ### [2026-10-09](/ja/today/2026-10-09)
 

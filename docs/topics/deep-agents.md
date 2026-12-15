@@ -42,6 +42,34 @@ Deep Agents 是 LangChain 提出的概念与产品方向：能执行长时程、
 
 ## Timeline
 
+### [2026-12-14](/today/2026-12-14)
+
+LlamaIndex 发布 BackOfficeBench，给常驻目标型 Agent 泼了一盆冷水：9 个前沿模型各测 71 个模拟工作日，表现最好的 Astra 6.3 也只有 2/20 家公司拿到"全部工作日都通过检查"的完整序列，Astra 6.2、Gemini 4 Neon 各仅 1/20；判断力/职责边界类错误占头部 5 个模型全部失败原因的 58%。紧接 12-09 LangSmith Managed Agents 发布之后一周出炉，形成鲜明对照——托管基础设施（调度、记忆、人工中断点）已经就绪，但"连续多日不出错"的模型可靠性仍是真正瓶颈（详见 [agent-evaluation](/topics/agent-evaluation)）。
+
+### [2026-12-09](/today/2026-12-09)
+
+LangChain 发布 LangSmith Managed Agents：正式把"常驻目标型 Agent"产品化，整合 11-16"From Tasks to Goals"、11-21"Knowledge Factory"、11-24"The Agent Lake"、12-03 LangSmith Engine Goals、12-08"Building Persistent Agents"这条理念线索（目标委派、知识维护、trace 驱动改进、常驻架构）为单一产品。核心能力：目标追求（隔离沙箱+异步子 Agent+带人工中断点的持久化线程）、常驻运维（持久化执行/状态、触发器、空闲缩容、崩溃恢复、运行中人工可介入调整方向）、自我学习（作用域记忆+"做梦"式复盘既往工作）、多渠道（Slack/Gmail 等适配器）、治理（模型/工具网关、出站白名单、紧急停止开关、审计日志、Agent 注册表）；构建路径为无代码 Studio 或代码导出经 `mda` CLI 部署，行为以带版本管理的纯文本文件存 Context Hub。是"Deep Agents 从有界任务走向持久化目标追求"这条叙事线索最清晰的落地节点（详见 [cloud-agent-platforms](/topics/cloud-agent-platforms)）。
+
+### [2026-12-08](/today/2026-12-08)
+
+LangChain 发布"Building Persistent Agents"：常驻目标型 Agent 的三层参考架构——Harness 层（Deep Agents：摘要/文件卸载/渐进式工具披露做上下文管理，异步子 Agent，三级作用域文件化记忆，护栏中间件）、运行时层（LangSmith Agent Server：线程/运行 API，cron 定时，运行优先级队列，"双重发送"控制，带检查点持久化执行，可恢复流式输出）、环境/托管层（渠道适配、用户/Agent 自有凭证连接、自排程、Context Hub 记忆、沙箱）。关键设计原则：凭证在请求时才附加且存在执行环境之外，沙箱崩溃不会抹掉持久化状态——是 12-09 LangSmith Managed Agents 的直接理论基础。
+
+### [2026-11-16](/today/2026-11-16)
+
+LangChain 发布"From Tasks to Goals"：Harrison Chase 提出 Agent 委派方式正从"有界任务"（给定明确范围，完成即结束）转向"开放式目标"（给定结果导向目标，Agent 自行规划并持续推进）。所需基础设施：Agent 自管理任务列表、更细粒度工具权限控制（因为 Agent 动态选择工具）、面向人类的"澄清收件箱"、反馈闭环（指标+人工，警告勿简单优化指标本身）、唤醒机制（心跳/定时与一次性 cron/事件流）配合暂停/忽略控制。文中列出的每一项基础设施后来都在 12-09 LangSmith Managed Agents 里被逐条产品化，是本阶段"Deep Agents 从有界任务走向持久化目标追求"这条叙事线索的理论起点（另见 [agent-workflow](/topics/agent-workflow) 的编排/HITL 范式角度）。
+
+### [2026-10-30](/today/2026-10-30)
+
+OpenAI 为 Agents API 一次推出三项会话管理变更：会话中途可动态更新可用工具列表；后台上下文压缩转为默认开启（可关闭）；新增实验性"自动审核"（automatic review）——模型自己审批/拒绝符合条件的工具调用请求，减少必须人工介入的场景。"自动审核"直接触及 Agent 自主程度的红线——把原本需要人工在环批准的工具调用部分交还模型自身判断，和本知识库"AI 提效而非替代、风险操作需人工签字"的治理原则存在张力，需要持续跟踪"符合条件"的实际认定边界（详见 [agentic-safety](/topics/agentic-safety)）。
+
+### [2026-10-23](/today/2026-10-23)
+
+OpenAI Agents API 新增定时自动化：一次性/周期性任务调度，包括让 Agent 自己为未来安排后续跟进任务。延续"Agent 从被动响应走向主动持续运行"这条线——比起依赖外部 cron 触发，"Agent 自己决定何时再次醒来"更接近 11-16"From Tasks to Goals"描述的唤醒机制理念，三周后被 12-09 LangSmith Managed Agents 产品化为 "self-scheduling"。
+
+### [2026-10-16](/today/2026-10-16)
+
+OpenAI Agents API 沙箱新增 Artifact SDK（生成可交互产物）与电子表格/演示文稿/文档类内置技能，同时推出 "Ultrafast" 执行模式缩短任务完成时间。内置技能让 Agent 不必每次从零拼装生成 Office 文件的代码；与同期 LangChain Deep Agents、Anthropic Managed Agents 的能力扩张方向一致，三家都在往"更快、更会用现成工具"收敛（详见 [cloud-agent-platforms](/topics/cloud-agent-platforms)）。
+
 ### [2026-10-13](/today/2026-10-13)
 
 LangChain 发布 ScaleDown 与 Deep Agents 集成：用"约束解码模型"（CDM，专精窄任务的小模型）接管长会话上下文管理里该用前沿 LLM 做又慢又贵的结构性决策——`ScaledownSummarizationMiddleware` 替换内置摘要中间件压缩旧对话历史（成本比 GPT 系模型低 41 倍）、工具结果压缩中间件在 Agent 看到大型工具输出前先提取相关片段（压缩约 90% 上下文）、精确抽取结构化字段（订单号/邮箱等不改写直接拷贝）、分类打标签+置信度+理由（可用于检测行为漂移/路由）；官方称这类窄任务模型比前沿模型快 200 倍、便宜 467 倍。是"垂直场景不需要前沿智能"效率哲学在"长会话上下文管理"这个具体子问题上的专用化落地（详见 [model-efficiency](/topics/model-efficiency)）。

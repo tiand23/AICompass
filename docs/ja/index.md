@@ -11,7 +11,7 @@ hero:
       link: /ja/graph
     - theme: alt
       text: 最新デイリー
-      link: /ja/today/2026-10-14
+      link: /ja/today/2026-12-14
     - theme: alt
       text: GitHub
       link: https://github.com/tiand23/AICompass

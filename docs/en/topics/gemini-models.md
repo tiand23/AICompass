@@ -14,6 +14,7 @@ Gemini is the third mainstream choice alongside Claude / GPT. The Flash tier's "
 - **Token efficiency**: 3.6 Flash uses up to 17% fewer tokens than its predecessor — an effective price cut.
 - **Frequent, incremental iteration**: the Flash tier's release cadence has clearly accelerated (3.6→3.7 Flash just 3 weeks apart), with coding/agent benchmarks jumping more than general conversational ones, and introductory pricing dropping further — "frequent iteration, agent-scenario-first, ongoing price cuts" is Flash's fixed playbook.
 - **Capability-gated specialized models**: Flash Cyber is available only to governments and trusted partners — a sample of the gated-release pattern.
+- **Gemini 4 family (parallel variants, not sequential versions)**: the Gemini 4 generation ships several codenamed variants side by side rather than a single model — Argon (GA 10-13, the general-purpose flagship), Carbon (released 10-28, cybersecurity-specialized, initially restricted to the "cyber defenders" program, opened to all paying developers from 11-10), Hydrogen (released 11-12, fast everyday coding/agent workflows, can pair with Carbon in an "orchestrator/worker" configuration), and Neon (released 11-18, balancing speed and reasoning for coding/deep research/scientific workflows) — structurally similar to how Claude layers Opus/Sonnet/Haiku, except Google distinguishes positioning with standalone codenames rather than a unified version number.
 
 ## Related Technologies
 
@@ -30,6 +31,22 @@ Gemini is the third mainstream choice alongside Claude / GPT. The Flash tier's "
 - [Google AI Blog](https://blog.google/technology/ai/)
 
 ## Timeline
+
+### [2026-11-18](/en/today/2026-11-18)
+
+Gemini 4 Neon launches: a 1M-token context window handling text, spreadsheets, PDFs, high-resolution images, audio, and video all in one window; API pricing roughly $3/$15 per million tokens (input/output, $0.15 cached input — a roughly 95% cache discount, the largest among model vendors at this point). Available via Gemini API/AI Studio, Gemini for Workspace, the Gemini app, and Google Antigravity for AI Pro/Ultra subscribers.
+
+### [2026-11-12](/en/today/2026-11-12)
+
+Gemini 4 Hydrogen launches: replaces the Gemini 3.8 Flash tier, positioned as fast and efficient for everyday coding and agent workflows; four configurable "thinking levels" (low/medium/high/xhigh, default high), 1M-token context window, supports live debugging and web prototyping; usable standalone or paired with Carbon in an "orchestrator/worker" configuration — a new usage pattern organized by role rather than just task difficulty.
+
+### [2026-11-10](/en/today/2026-11-10)
+
+Gemini 4 Carbon's availability expands: from "invited cyber-defender users only" to all paying developers/enterprises via the Gemini API (Google AI Studio) and "Gemini for Business," plus Android Studio integration — roughly two weeks from announcement to broad availability.
+
+### [2026-10-28](/en/today/2026-10-28)
+
+Google releases Gemini 4 Carbon: positioned as its most capable model at the time, with a strong focus on cybersecurity — Google claims patch-generation quality "10x" better than any other public model (by its own benchmark), and tops the Artificial Analysis Intelligence Index v5. Initially restricted to invited users in the "cyber defenders" program, with no public API or pricing at launch (see [ai-cybersecurity](/en/topics/ai-cybersecurity)).
 
 ### [2026-10-13](/en/today/2026-10-13)
 
