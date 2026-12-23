@@ -36,6 +36,14 @@
 
 ## Timeline
 
+### [2026-12-22](/ja/today/2026-12-22)
+
+LangChain が「会社専用のコーディング Agent の作り方」というチュートリアルを公開：会話ごとに隔離されたサンドボックスと、シークレットをサンドボックスに入れない認証プロキシの組み合わせ；GitHub MCP が Agent 身分での PR とユーザー身分での PR を区別；破壊的操作の前に `interrupt_on` で人間の承認ゲートを設置；二層構造のメモリ（リポジトリ共有の事実 vs ユーザーごとの好み）——企業向けコーディング Agent をデプロイするための完全な実践ガイド。記事では LangChain 自身の Managed Agents の実行のうち 50% がスケジュールによってトリガーされていることも明かされている。コーディング Agent の技術的詳細は [coding-agents](/ja/topics/coding-agents) を参照。
+
+### [2026-12-15](/ja/today/2026-12-15)
+
+Microsoft Foundry が Prompt Agent 向け CI/CD を導入：Agent の定義（モデル、指示、ツール）は Git で管理され、GitHub Actions が候補バージョンをデプロイしてテストを実行し、OIDC 認証を経て Azure の本番環境へ昇格させる——本番トラフィックは候補バージョンがテストに合格するまで検証済みバージョンに固定される——ソフトウェアエンジニアリングの標準的なリリースパイプラインをそのまま Agent 管理に持ち込んだ形だ。ワークフローオーケストレーションの観点は [agent-workflow](/ja/topics/agent-workflow) を参照。
+
 ### [2026-12-09](/ja/today/2026-12-09)
 
 Google：Gemini agent と「minis」が Workspace に登場——独立した自律型「Gemini agent」が Enterprise からセルフサービスの Business Standard/Plus/Starter プランへ拡張され、統一された IT/セキュリティ管理コンソールが新たに追加される；「minis」はユーザーが自然言語プロンプトでカスタムの AI 協働者 Agent を作成でき、組織あたり最大 8 個、それぞれ独自の Workspace アカウントを持つ。最も注目すべきは、Gemini agent が Gemini 4 に加えて Anthropic Claude と OpenAI のモデルも呼び出せるようになった点——あるモデルベンダーの中核的なエンタープライズ Agent 製品が、別ベンダーのモデルを呼び出すオプションを標準搭載した初めての事例であり、「エンタープライズ Agent プラットフォーム＝自社モデル優先」というデフォルトの前提を崩すものだ。「Routines」はこれらの Agent をスケジュールまたはイベントトリガーで実行させ、機微な操作には人間の承認ゲートを設ける——「効率優先、リスクのある操作には人間のゲートを」というガバナンスの流れを継続している。

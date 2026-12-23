@@ -35,6 +35,10 @@ The framework determines how agent logic is expressed and how portable it is —
 
 ## Timeline
 
+### [2026-12-17](/en/today/2026-12-17)
+
+Hugging Face releases SmolSwarm: an open training recipe that teaches LLM agents to collaborate over a shared message board via self-distillation — keeping only trajectories where the team succeeded AND agents actually communicated (fine-tuning on Qwen3.5-9B's own "team" trajectories rather than solo ones), with the loss computed only on each agent's own output tokens. Key finding: training on solo-solution data alone improves individual accuracy but hurts team performance; training on collaborative trajectories improves both. 4 SmolSwarm agents hit 76.0% on AoPS Bench using ~75,600 output tokens, versus 16 base-model agents needing ~360,000 tokens for 74.6%. Releases the model (SmolSwarm-9B), datasets, code, and a terminal tool called "Pi Swarm." "Training on solo data alone actually hurts team performance" is a concrete, counter-intuitive warning for any team hoping multi-agent collaboration will just emerge from stacking more models — collaborative ability needs to be trained specifically on collaborative trajectories (see [deep-agents](/en/topics/deep-agents)).
+
 ### [2026-08-29](/en/today/2026-08-29)
 
 three.ws open-sources (Apache 2.0): unifies 3D embodiment generation, a multi-model agent runtime (Claude/GPT-5.x/Grok/open models), an on-chain economic identity on Solana with the x402 payment protocol, and multi-surface distribution across 72 MCP servers into a single agent instance — an "embodiment + reasoning + payment + distribution" combined framework, where the on-chain identity lets the agent autonomously send and receive USDC micropayments without human key custody (110,416 settlements completed), filling in a previously under-tracked thread on agent economic activity (see [mcp](/en/topics/mcp)).

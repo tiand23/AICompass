@@ -37,6 +37,10 @@
 
 ## Timeline
 
+### [2026-12-21](/ja/today/2026-12-21)
+
+OpenAI の GPT-Ada が Microsoft Foundry のプライベートプレビューを通じて利用可能に（申請審査が必要）、同日 GPT-6.3 Astra が Foundry 上で本番 Agent 向けに正式 GA に——OpenAI のモデルが発表から短期間で Foundry に登場するというペースの継続（モデル自体の詳細は [openai-models](/ja/topics/openai-models)）。
+
 ### [2026-12-09](/ja/today/2026-12-09)
 
 LangChain が **LangSmith Managed Agents** を正式ローンチ：Deep Agents harness と LangSmith Agent Server（メモリ・スケジューリング・認証を内蔵）を束ね、常駐・目標追求型 Agent 向けの完全なホスト型製品にした——目標追求、常駐運用（アイドル時のスケールダウン／クラッシュ復旧／途中での人手介入）、自己学習（スコープ付きメモリ+「夢見る」レビュー）、マルチチャネル対応、ガバナンス（モデル/ツールゲートウェイ、送信許可リスト、キルスイッチ、監査ログ）を備え、LangSmith Cloud／BYOC／セルフホストの 3 通りでデプロイ可能。Claude Managed Agents、Gemini Enterprise Agent Platform に続き、「常駐 Agent 向けホスト型ランタイム」を独立した戦略製品ラインとして確立したもう 1 社となった（完全なアーキテクチャの流れは [deep-agents](/ja/topics/deep-agents) を参照）。

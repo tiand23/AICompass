@@ -39,6 +39,10 @@ GPT は Claude、Gemini と並ぶモデル選定の三大主流。OpenAI の 2 �
 
 ## Timeline
 
+### [2026-12-21](/ja/today/2026-12-21)
+
+OpenAI が GPT-Ada を発表：Microsoft Foundry のプライベートプレビューを通じてのみ提供される（申請審査が必要で、アクセスは保証されない）。より大きく、より難しく、より長期にわたる問題への対応を目指す——大規模なコードベースにまたがって障害を追跡し候補となる修正案をテストするマルチ Agent 連携、テキストから 3D シーン/アニメーションへのコード生成、音声+動画入力をネイティブに統合処理しフレーム単位のタイムスタンプ参照に対応；対象ユースケースには科学研究、開発者の承認ゲートを伴う段階的なソフトウェア移行、製品デザイン/ゲーム開発が含まれる。Foundry 上では Global Standard（全世界の Azure リージョン）と Data Zone Standard（米国/EU）を通じて提供される。同日、GPT-6.3 Astra が Foundry 上で本番 Agent 向けに正式 GA に；"Trusted Access"（11 月の Ignite 由来）が GPT Cyber 系モデルファミリーと GPT-Rosalind に拡大される。「大規模なコードベースにまたがって障害を追跡し候補修正をテストするマルチ Agent 連携」は、Google の Stitch Loop（11-24）や Cogent Security の Context Engine（12-08）と同じ方向性——Agent 群が能動的にコード/システムの問題を発見し修正する——の継続であり、今回はモデルベンダー自身からそれが登場した（詳細は [cloud-agent-platforms](/ja/topics/cloud-agent-platforms)）。
+
 ### [2026-12-11](/ja/today/2026-12-11)
 
 OpenAI が新しい旗艦モデル GPT-6.3 Astra を発表：Responses API で音声（および新しい `video_read` ツール経由で動画）をテキスト/画像と並んでネイティブに受け付ける初のモデル。コンテキストウィンドウは約 105 万トークン（入力約 92.2 万／出力 12.8 万）、価格は GPT-6.2 Astra と同じ（100 万トークンあたり $8/$40、キャッシュ入力 $0.40）；Artificial Analysis Intelligence Index は最大 effort で約 64.0。同日：Responses API の持続的推論（persistent reasoning）がベータに入り、1 ターンで最長 24 時間の推論連続性をサポート——1 回の推論の時間スケールを「分単位」から一気に「日単位」へ引き上げた；`video_read` によりモデルは動画全体を取り込むのではなく、検査すべきセグメントを自ら選択できるようになった；医療モデル構成が GPT-6.3 Astra/GPT-6.1 Terra/GPT-6 Luna に拡大；Admin API に組織/プロジェクト単位でテキスト透かしの有効化範囲を制御する機能が追加。

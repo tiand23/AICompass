@@ -33,6 +33,10 @@ Agent 工作台是"Chat 界面"之后的下一代交互形态：从一问一答�
 
 ## Timeline
 
+### [2026-12-15](/today/2026-12-15)
+
+OpenAI 发布 Skydive：语音驱动的电脑操作（GPT-6.1 Terra 驱动，ChatGPT 桌面版 macOS 率先上线）——桌面 Agent 工作台的交互入口从"打字/点击"进一步扩展到"语音直接下达操作指令"，是对现有工作台交互形态的又一次拓展（完整技术细节详见 [voice-agents](/topics/voice-agents)）。
+
 ### [2026-08-12](/today/2026-08-12)
 
 holaOS 开源（累计 6.2k star）："给你和你的 Agent 用的电脑"——Claude Code/Codex/原生 Agent 在同一工作台并排同跑并共享明文本地记忆，100+ 集成 + MCP，内置模型与 BYOK 双轨。多 Agent 并跑与跨 Agent 共享记忆成为工作台产品的新差异化卖点。

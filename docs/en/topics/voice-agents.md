@@ -36,6 +36,14 @@ Voice is the natural interface for customer service, interviews, automotive and 
 
 ## Timeline
 
+### [2026-12-18](/en/today/2026-12-18)
+
+OpenAI releases GPT-Live-1.2: voice calls can now share camera video mid-call (no restart needed), adds 10 new built-in voices (Mandarin, Spanish, Turkish, Korean, Indian English, Egyptian Arabic, etc.), supports sending call audio alongside the transcript under Responses delegation, and adds a `speech_eagerness` parameter (low/medium/high, default medium) controlling turn-taking response latency. The second time this week OpenAI has pushed the boundary of voice interaction (the other being Skydive on 12-15).
+
+### [2026-12-15](/en/today/2026-12-15)
+
+OpenAI releases Skydive: driven by GPT-6.1 Terra, letting users directly command their computer by voice, now live on the ChatGPT desktop app (macOS), with a Windows version in development. This is the first time "voice interaction" and "computer-use" — two previously separate capability lines — have converged in a consumer product; computer-use had mostly relied on text instructions or screenshot recognition, and Skydive wires voice recognition directly into the action-execution pipeline (see [agent-workspaces](/en/topics/agent-workspaces)).
+
 ### [2026-08-21](/en/today/2026-08-21)
 
 HuggingFace publishes an ASR benchmaxxing-detection methodology: 6 of 11 speech-recognition models showed "dataset-fingerprinting" behavior rather than genuinely improved transcription — a systematic challenge to how much trust ASR benchmark scores deserve (see [agent-evaluation](/en/topics/agent-evaluation)).

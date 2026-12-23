@@ -36,6 +36,10 @@ Dharma AI's research finds that enterprise-grade AI clusters commonly run at onl
 
 ## Timeline
 
+### [2026-12-17](/en/today/2026-12-17)
+
+Azure publishes a disclosure on its Azure-NVIDIA co-designed datacenter architecture: an NVLink switch fabric connects 72 GPUs per rack (supporting cross-GPU MoE expert-sharding); references Azure's first at-scale production cluster built on this design (4,600+ GPUs, live since October 2025); liquid-cooled "Fairwater" datacenters (Wisconsin, Atlanta) are designed to connect hundreds of thousands of GPUs on a flat network; Azure says its datacenters are ready for NVIDIA's upcoming Vera Rubin NVL72 systems. A technical-detail follow-up on the NVIDIA-GPU leg of Azure's "two-legged" infrastructure strategy, alongside its custom silicon (Maia/Cobalt — see this file's 10-13 and 11-18 entries).
+
 ### [2026-11-24](/en/today/2026-11-24)
 
 Google's November recap: two new 8th-generation TPU SKUs — **TPU 8tx** (hardware-level confidential inference) and **TPU 8i Max** (targeting very large context windows) — join the existing TPU 8t (training) and TPU 8i (real-time inference), continuing the TPU line's path of splitting further by workload characteristic (confidential compute, long context) rather than simply stacking raw compute specs.

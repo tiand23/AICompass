@@ -45,6 +45,26 @@
 
 ## Timeline
 
+### [2026-12-22](/ja/today/2026-12-22)
+
+LangChain がチュートリアル「企業向けコーディング Agent の作り方」を発表：`mda` CLI 経由で LangSmith Managed Agents 上に、共有の身元識別付きコーディング Agent をデプロイする——会話ごとのサンドボックス分離と認証プロキシの組み合わせ（シークレットはサンドボックスに入らない）；ポリシーミドルウェア（`PIIMiddleware`、`ModelCallLimitMiddleware`、`ToolCallLimitMiddleware`——例えば `github__push_files` を 1 実行あたり最大 5 回に制限）；GitHub MCP サーバーが「Agent として」と「ユーザーとして」発行する PR を区別；`create_pull_request` の前に `interrupt_on` で人間の承認ゲートを設置；2 層の記憶（リポジトリ全体の共有事実 vs ユーザーごとの好み）。記事では Stack Overflow のデータ——開発者の 73% が AI アシスタント/Agent を毎日利用——と、LangChain 自身の Managed Agents の実行のうち 50% がスケジュール起動であることが引用されている。PR 作成前の `interrupt_on` ゲートと、Agent/ユーザーの身元を明確に区別する設計は、いずれも「効率優先、ただしリスクのある操作には人間の署名が必要」という原則をコーディング Agent の文脈で直接転用できる工学的実装である（詳細は [enterprise-ai-agents](/ja/topics/enterprise-ai-agents)）。
+
+### [2026-12-21](/ja/today/2026-12-21)
+
+Claude Opus 5.6/Sonnet 5.6 の発表と同日、Claude Code v2.1.354 は両モデルを多くのプラン/プロバイダーでデフォルトモデルに設定した（Enterprise は管理者による有効化操作が必要）。モデル自体の詳細（Sonnet 5.6 で初めて発生したデフォルト思考強度の「引き下げ」を含む）は [claude-models](/ja/topics/claude-models) を参照。
+
+### [2026-12-18](/ja/today/2026-12-18)
+
+Claude Code の「MCP ホスト型 Skill」がベータから正式 GA に移行（詳細は [mcp](/ja/topics/mcp)）。同日、コミュニティが Qwen4-35B-A3B 向けに "Pi" コーディング Agent harness をターゲットとした統一 LoRA アダプタを公開（低/高/xhigh の 3 段階の推論強度をカバーし、harness 内で強化学習により訓練）——二次情報源の報道では出力トークンを 9〜33% 削減、SWE-bench Pro Hard で 69.3% の解答率とされているが、これらの数字は未検証の二次情報源によるものであり、引用前に独自に確認する必要がある（詳細は [model-efficiency](/ja/topics/model-efficiency)）。
+
+### [2026-12-17](/ja/today/2026-12-17)
+
+LangChain が LangSmith CLI を再構築：コーディング Agent のトラフィックがすでに CLI 利用を支配しており（5 週間で約 4 倍に増加）、人間向けに設計された従来の CLI は Agent にとって効率的ではなかった。タスク形式のコマンドを追加（`investigate` は直近 24 時間と前週の失敗を比較、`replay` は失敗した本番入力を再実行、`verify` は修正が効いたか確認）、7 種類の独立した終了コード、OS のキーチェーンへの認証情報保存；ベンチマークでは、デバッグ/分析タスクにおいて生の `langsmith api` 呼び出しに比べ、タスク形式コマンドが 30〜78% のトークンを節約することが示された。「ツール設計は主な利用者が Agent か人間かを考慮すべき」という新しい設計原則の具体的な製品事例である（詳細は [agent-evaluation](/ja/topics/agent-evaluation)）。同日、Claude Code v2.1.352 は `/code-review --stack`（ブランチとそれが積み重なる親ブランチすべてをレビュー）、単一の MCP ツールパラメータまで絞り込んだ権限制御（例：`mcp__github__create_pull_request(repo:acme*)`）、`pluginRedirects` 設定を追加した（詳細は [mcp](/ja/topics/mcp)）。
+
+### [2026-12-16](/ja/today/2026-12-16)
+
+Claude Code のデフォルトサブエージェント並行実行数上限が 20 から 64 に引き上げられた（メモリ 4GB 以下のマシンでは引き続き 32）——かなり大幅なデフォルト値の変更であり、マルチ Agent Team モードを多用するワークフローでは、手動チューニングなしに同時実行できるサブエージェント数に直接影響する（詳細は [claude-models](/ja/topics/claude-models)）。
+
 ### [2026-12-14](/ja/today/2026-12-14)
 
 Claude Code v2.1.347：Plugins API が正式版に（beta ヘッダー不要に）、Claude Enterprise は API 経由でプラグインの一覧/バージョン/アクセス制御を管理できるようになった；`/eval-builder`（ベータ）を追加；`CLAUDE_CONFIG_DIR` 環境変数の挙動に破壊的変更——設定すると `~/.claude` 配下の指示ファイルを読み込まなくなるため、この変数をカスタマイズしているチームはアップグレード前に指示の読み込みパスを再確認する必要がある。

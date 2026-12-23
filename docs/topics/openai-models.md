@@ -38,6 +38,10 @@ GPT 系与 Claude、Gemini 构成模型选型的三大主线。OpenAI 的两个�
 
 ## Timeline
 
+### [2026-12-21](/today/2026-12-21)
+
+OpenAI 发布 GPT-Ada：经 Microsoft Foundry 私有预览开放（需申请审核，不保证获批），定位处理更大、更难、时程更长的问题——跨大型代码库追踪故障并测试候选修复方案的多 Agent 协同、文本转 3D 场景/动画代码生成、原生联合处理音频+视频输入并支持帧级时间戳回溯；目标场景包括科研、分阶段软件迁移（带开发者审批关卡）、产品设计/游戏开发。在 Foundry 上通过 Global Standard（全球 Azure 区域）与 Data Zone Standard（美国/欧盟）提供。同日 GPT-6.3 Astra 在 Foundry 上转为面向生产 Agent 的正式 GA；"Trusted Access"（源自 11 月 Ignite）扩展到 GPT Cyber 系列模型与 GPT-Rosalind。"跨大型代码库追踪故障并测试候选修复的多 Agent 协同"延续了 Google Stitch Loop（11-24）、Cogent Security Context Engine（12-08）同一方向（Agent 群主动发现并修复代码/系统问题），这次来自模型厂商本身（详见 [cloud-agent-platforms](/topics/cloud-agent-platforms)）。
+
 ### [2026-12-11](/today/2026-12-11)
 
 OpenAI 发布新旗舰 GPT-6.3 Astra：首次在 Responses API 里原生接收音频（以及经新 `video_read` 工具接收视频片段），与文本/图像并列；上下文约 105 万 token（约 92.2 万输入/12.8 万输出），定价与 GPT-6.2 Astra 持平（8/40 美元每百万 token，缓存输入 0.40 美元）；Artificial Analysis Intelligence Index 最高 effort 下约 64.0 分。同日：Responses API 的持久化推理（persistent reasoning）进入 beta，单轮最长支持 24 小时推理连续性——把单轮推理的时间尺度从"分钟级"直接拉到"天级"；`video_read` 让模型自主选择检查视频的哪些片段而非摄入整段；医疗模型配置扩展到 GPT-6.3 Astra/GPT-6.1 Terra/GPT-6 Luna；Admin API 新增按组织/项目级别配置文本水印启用范围的能力。

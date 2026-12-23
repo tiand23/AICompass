@@ -42,7 +42,8 @@ Skills 把"教会 Agent 做一件事"从 prompt 工程变成了可分发、可�
 | scientific-agent-skills | 新晋（2026-08-31 上榜，累计约 3-4 万 star） | 165 条科研场景验证 skill + 100 余个科学数据库，覆盖生物/化学/医学/药物发现 |
 | academic-research-skills | 新晋（2026-09-01 上榜，累计约 4.4 万 star） | 学术研究全流程 skill 套件：调研→写作→评审→修改→定稿，另有 Codex 原生版本 |
 | ponytail | 新晋（2026-09-03 上榜，9 天内冲至约 12.2 万 star，近期增速最快） | 强制"决策梯"流程压缩 AI 生成代码量，官方基准平均减少 54% 代码输出 |
-| mattpocock/skills | 2026-10-08 时点累计约 28.1 万 star（较 08-07 首次登榜时约 20.7 万持续上涨，持续领跑 skill 生态单点热度） | 从个人 `.agents` 目录提炼的工程纪律 skill |
+| mattpocock/skills | 2026-12-22 时点累计 355,436 star（仅当周新增约 7,815，持续领跑 skill 生态单点热度；较 10-08 时点约 28.1 万持续上涨） | 从个人 `.agents` 目录提炼的工程纪律 skill，明确以"技能而非框架"自我定位，反对 Spec-Kit/GSD/BMAD 这类接管整个开发流程的框架型工具 |
+| google-gemini/gemini-skills | 新晋（2026-12-22 上榜，累计 7,760 star） | Google 官方发布，面向 Gemini API/SDK 与模型-Agent 交互的官方 Skill 合集——与现有 google/skills（覆盖 Google 全产品线）并行的另一条 Google 官方 Skill 供给线 |
 | rea | 2026-10-09 单日再涨 +54,706（10-08 首次上榜时为 +7,744），两日内累计约 18.6 万 star，skill/Agent 工具类仓库近期最快涨速 | MCP server + CLI，把 Ghidra/IDA Pro 等逆向工程工具接到 Agent 背后，分析原生二进制/Electron/.NET/APK/网站并给出证据链与复现步骤 |
 | vercel-labs/skills | 新晋（2026-10-09 上榜，`npx skills`） | Vercel 官方发布的厂商中立 skill 包管理器，支持 Claude Code/OpenCode/Codex/Cursor 等 75+ Agent |
 | HKUDS/CLI-Anything | 新晋（2026-10-14 上榜，累计约 5.2 万 star） | 7 阶段自动化流水线，为任意 GUI 软件生成 Agent 原生命令行接口（REPL+JSON+SKILL.md），已统一收纳进 `skills/` 目录 |
@@ -72,6 +73,10 @@ Skills 把"教会 Agent 做一件事"从 prompt 工程变成了可分发、可�
 - [Claude Code 高星仓库排行](https://githublb.vercel.app/topic/claude-code)
 
 ## Timeline
+
+### [2026-12-22](/today/2026-12-22)
+
+GitHub Trending：**mattpocock/skills** 以"反框架"姿态本周继续狂揽星标（新增约 7,815，累计 355,436），明确把自己定位为一套可组合的工程技能，而非像 Spec-Kit（11-30 已收录，突破 15 万星）那样接管整个开发流程的框架；同期 **google-gemini/gemini-skills**（7,760 星）上线，是 Google 官方在"Agent Skill 打包"赛道上针对 Gemini API/SDK 的官方入场。"Skill 该是一套可组合小能力包，还是该接管整个流程的框架"这场分歧，第一次在 GitHub Trending 热度上有了直观对比；Google 的官方入场也延续"Skill 打包正从社区自发走向厂商官方供给"的趋势（详见 10-13、11-25、12-09 各条目）。
 
 ### [2026-12-09](/today/2026-12-09)
 

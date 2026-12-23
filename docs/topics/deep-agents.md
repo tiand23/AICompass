@@ -42,6 +42,18 @@ Deep Agents 是 LangChain 提出的概念与产品方向：能执行长时程、
 
 ## Timeline
 
+### [2026-12-19](/today/2026-12-19)
+
+LangChain 发布《常驻 Agent 设计模式》深度解析，围绕 12-09 LangSmith Managed Agents 拆解具体原语：**watch mode**（监视 Slack，不需回应时主动回复 `[quiet]`）；用 Markdown 文件记录目标（`/memories/user/goals/<slug>.md`，含状态/结果/下一步，由共享心跳统一推进）；带每用户独立 cron 设置的共享 Skill；每小时运行的心跳中间件；**"注意力预算"**（24 小时内最多主动发起 1 次提议，仅工作时间内、遵循 7 天冷却期）；每晚把记忆整理（"做梦"）压缩进 AGENTS.md；**Agent 蜂群**（主 Agent 经 `define_deep_agent` 把任务委派给研究者/审阅者/派生克隆等子 Agent，示例用 `claude-opus-5-5`）。"注意力预算"把"效率优先、但不能打扰过度"这一原则直接编码成了可配置参数（每天最多一次、只在工作时间、7 天冷却），是目前本知识库见过最具体的"Agent 主动性该设多大"工程化方案；"做梦"式记忆整理也让 11-21 Knowledge Factory 一文"知识该由后台任务离线整理、而非 Agent 自己实时改写"的主张有了具体实现范式（详见 [agent-memory](/topics/agent-memory)）。
+
+### [2026-12-17](/today/2026-12-17)
+
+Anthropic 发布 Claude Conjectures（详见 [claude-models](/topics/claude-models)）：Agent 批量生成生物学假说、资助外部人类验证。与 12-15 LangChain 的蛋白质设计案例是同一周内出现的两种"AI 驱动科研"落地模式——生成假说 vs 生成候选方案，可对照参考。
+
+### [2026-12-15](/today/2026-12-15)
+
+LangChain 发布科学发现案例：开源 Deep Agents harness 搭配开源权重模型（Kimi K3、GLM-5.3，经 Amazon Bedrock 调用）设计蛋白质 minibinder，架构为运行在纯 CPU EC2 实例上的 Deep Agents 控制器编排独立 H100 GPU 主机上的任务，全程经 LangSmith 追踪。5 个目标蛋白、每模型每目标跑 3 次（共 30 次）、每次 24 小时产出 30 个候选，用 ipSAE 打分；结果：开源模型在简单单亚基靶点上追平 Claude Opus 5，复杂多聚体靶点上落后，且分数在 24 小时截止时仍在上升，暗示瓶颈是时间而非能力上限——这一发现呼应了 12-14 BackOfficeBench 的主题，换个角度说明同一件事：有些任务不是模型做不到，而是给的时间不够。是一篇架构案例研究（上下文摘要、沙箱化计算资源、可恢复状态）而非产品发布。
+
 ### [2026-12-14](/today/2026-12-14)
 
 LlamaIndex 发布 BackOfficeBench，给常驻目标型 Agent 泼了一盆冷水：9 个前沿模型各测 71 个模拟工作日，表现最好的 Astra 6.3 也只有 2/20 家公司拿到"全部工作日都通过检查"的完整序列，Astra 6.2、Gemini 4 Neon 各仅 1/20；判断力/职责边界类错误占头部 5 个模型全部失败原因的 58%。紧接 12-09 LangSmith Managed Agents 发布之后一周出炉，形成鲜明对照——托管基础设施（调度、记忆、人工中断点）已经就绪，但"连续多日不出错"的模型可靠性仍是真正瓶颈（详见 [agent-evaluation](/topics/agent-evaluation)）。

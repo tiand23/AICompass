@@ -45,6 +45,26 @@
 
 ## Timeline
 
+### [2026-12-22](/today/2026-12-22)
+
+LangChain 发布教程《如何搭建一个公司级编码 Agent》：经 `mda` CLI 在 LangSmith Managed Agents 上部署共享的、带身份识别的编码 Agent——按对话隔离的沙箱配合认证代理（密钥不进沙箱）；策略中间件（`PIIMiddleware`、`ModelCallLimitMiddleware`、`ToolCallLimitMiddleware` 如限制 `github__push_files` 每次运行最多 5 次）；GitHub MCP 区分"以 Agent 身份"与"以用户身份"发 PR；`create_pull_request` 前用 `interrupt_on` 设人工审批关卡；双层记忆（仓库级共享事实 vs 用户级偏好）。文中引用 Stack Overflow 数据：73% 的开发者每天使用 AI 助手/Agent；LangChain 自家 Managed Agents 运行中 50% 由定时任务触发。`interrupt_on` 开 PR 前设关卡、Agent 身份与用户身份明确区分，都是"效率优先、风险操作留人工签字"这一原则在编码 Agent 场景里可直接照搬的工程实现（详见 [enterprise-ai-agents](/topics/enterprise-ai-agents)）。
+
+### [2026-12-21](/today/2026-12-21)
+
+Claude Opus 5.6/Sonnet 5.6 发布当日，Claude Code v2.1.354 把两者设为多数方案/供应商下的默认模型（企业版需管理员手动开启）。模型本身细节（含 Sonnet 5.6 默认思考强度首次"降档"）详见 [claude-models](/topics/claude-models)。
+
+### [2026-12-18](/today/2026-12-18)
+
+Claude Code "MCP 托管 Skill" 从公测转为正式 GA（详见 [mcp](/topics/mcp)）。同日社区发布 Qwen4-35B-A3B 面向 "Pi" 编码 Agent harness 的统一 LoRA 适配器（覆盖低/高/xhigh 三档推理强度，harness 内强化学习训练）——二手渠道报道输出 token 节省 9%~33%、SWE-bench Pro Hard 69.3% 解题率，但数字来自未经核实的二手信源，使用前需自行核实（详见 [model-efficiency](/topics/model-efficiency)）。
+
+### [2026-12-17](/today/2026-12-17)
+
+LangChain 重写 LangSmith CLI：编码 Agent 调用量已主导 CLI 使用（5 周内增长约 4 倍），原本为人类设计的 CLI 对 Agent 并不高效。新增任务形态命令（`investigate` 对比近 24 小时与前一周失败情况、`replay` 重跑失败生产输入、`verify` 确认修复生效）、7 种独立退出码、凭证存入系统密钥链；基准测试显示调试/分析类任务比直接用 `langsmith api` 节省 30%~78% token。是"工具设计要考虑主要使用者是 Agent 还是人"这一新设计原则的具体产品案例（详见 [agent-evaluation](/topics/agent-evaluation)）。同日 Claude Code v2.1.352 新增 `/code-review --stack`（审查一个分支及其所有被 stack 的父分支）、工具权限精确到单个 MCP 工具参数（如 `mcp__github__create_pull_request(repo:acme*)`）、`pluginRedirects` 设置（详见 [mcp](/topics/mcp)）。
+
+### [2026-12-16](/today/2026-12-16)
+
+Claude Code 默认子 Agent 并发上限从 20 提到 64（内存 ≤4GB 机器仍为 32），是一次相当大幅的默认值调整——对大量使用多 Agent Team 模式的工作流，直接影响同时能跑多少个子 Agent 而不用手动调参（详见 [claude-models](/topics/claude-models)）。
+
 ### [2026-12-14](/today/2026-12-14)
 
 Claude Code v2.1.347：Plugins API 转为正式版（不再需要 beta header），Enterprise 可经 API 管理插件清单/版本/访问控制；新增 `/eval-builder`（beta）；`CLAUDE_CONFIG_DIR` 环境变量行为发生破坏性变更——设置后不再加载 `~/.claude` 目录下的指令文件，升级前需重新检查指令加载路径。

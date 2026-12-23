@@ -36,6 +36,14 @@
 
 ## Timeline
 
+### [2026-12-22](/today/2026-12-22)
+
+LangChain 发布教程《如何搭建一个公司级编码 Agent》：沙箱按对话隔离配合认证代理让密钥不进沙箱、GitHub MCP 区分 Agent 身份与用户身份发 PR、`interrupt_on` 在破坏性操作前设人工审批关卡、双层记忆（仓库共享事实 vs 用户偏好）——企业级编码 Agent 部署的完整实操范例；文中透露 LangChain 自己的 Managed Agents 运行中有 50% 由定时任务触发。编码 Agent 技术细节角度详见 [coding-agents](/topics/coding-agents)。
+
+### [2026-12-15](/today/2026-12-15)
+
+Microsoft Foundry 为 Prompt Agent 引入 CI/CD：Agent 定义（模型、指令、工具）存放 Git，GitHub Actions 部署候选版本、跑测试、经 OIDC 认证发布到 Azure，生产流量锁定在已验证版本上直到候选通过测试——把"软件工程标准发布流程"完整搬到 Agent 管理上，工作流编排角度详见 [agent-workflow](/topics/agent-workflow)。
+
 ### [2026-12-09](/today/2026-12-09)
 
 Google：Gemini agent 与 "minis" 登陆 Workspace——独立的"Gemini agent"从企业版扩展到自助式的 Business Standard/Plus/Starter 套餐，新增统一 IT/安全管理控制台；"minis" 让用户用自然语言 prompt 创建自定义 AI 协作者 Agent，每个组织最多 8 个，各自拥有独立 Workspace 账号。最值得注意的是，Gemini agent 现在除了 Gemini 4 之外，也可以调用 Anthropic Claude 与 OpenAI 的模型——这是三大模型厂商生态里第一次出现"厂商 A 的核心办公 Agent 产品直接内置调用厂商 B/C 模型"的选项，打破了"企业 Agent 平台=自家模型优先"的默认预期。"Routines" 让这些 Agent 按计划/事件触发运行，敏感操作设有人工审批关卡——延续"效率优先、风险操作留人工关卡"的治理思路。

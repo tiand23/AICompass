@@ -35,6 +35,14 @@ Before MCP, every AI application had to write glue code for every tool it connec
 
 ## Timeline
 
+### [2026-12-18](/en/today/2026-12-18)
+
+Anthropic adds support for MCP tools returning images (beta): Claude can now receive images returned by MCP tools, not just text/structured data. Same day, Claude Code's "load Skills from MCP servers" (launched 11-25) reaches full GA — confirming that the "MCP servers provide both tools and matching Skills" distribution model is mature enough to rely on, another milestone in the convergence of the MCP and Skills distribution paths (see [agent-skills](/en/topics/agent-skills)).
+
+### [2026-12-17](/en/today/2026-12-17)
+
+Claude Code adds permissions scoped down to a single MCP tool parameter (e.g. `mcp__github__create_pull_request(repo:acme*)` only allows a specific repo prefix) — sinking the granularity of MCP tool-call permissions from "allow/deny the whole tool" to "allow this tool only under these parameter conditions," directly usable fine-grained control for enterprise-governance scenarios like "only allow opening PRs against a specific repo" (see [coding-agents](/en/topics/coding-agents)).
+
 ### [2026-11-30](/en/today/2026-11-30)
 
 Google's official **ChromeDevTools/chrome-devtools-mcp** (an MCP server that gives coding agents structured browser automation/debugging/performance-profiling access, rather than screenshot-based browser control) grows its star count steadily from ~28K in March to ~50-60K by late November — a maturing example, within the MCP ecosystem, of "structured debugging access replacing screenshot-based computer-use" for coding agents, extending the same idea already seen in the 10-14 entry on CLI-Anything (turning a GUI into a structured CLI) (see [coding-agents](/en/topics/coding-agents)).

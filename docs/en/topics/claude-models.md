@@ -2,7 +2,7 @@
 
 ## Overview
 
-Anthropic's Claude model family. Current tiers: the flagship Opus line (latest: Opus 5.5); the higher Mythos class (latest: Fable 5.2 / Mythos 5.2, positioned above Opus — same underlying model, different safeguard levels, with Fable generally available to everyone and Mythos restricted to trusted organizations verified through the Cyber/Life Sciences verification programs); the balanced Sonnet; and the lightweight Haiku. Available via the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, and Google Cloud (Anthropic's own managed offering).
+Anthropic's Claude model family. Current tiers: the flagship Opus line (latest: Opus 5.6); the balanced Sonnet (latest: Sonnet 5.6); the higher Mythos class (latest: Fable 5.2 / Mythos 5.2, positioned above Opus — same underlying model, different safeguard levels, with Fable generally available to everyone and Mythos restricted to trusted organizations verified through the Cyber/Life Sciences verification programs); and the lightweight Haiku. Available via the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, and Google Cloud (Anthropic's own managed offering).
 
 ## Why It Matters
 
@@ -36,6 +36,26 @@ Claude is one of the mainstream model choices for agent and coding workloads. Ev
 - [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 ## Timeline
+
+### [2026-12-22](/en/today/2026-12-22)
+
+Messages API adds Resumable Messages (beta): a response truncated by `max_tokens`, timeout, or a pause can now resume via a resumption token instead of restarting the entire request — a direct complement to 12-09's async tool calling, the two together making long-running agent requests more resilient at the network/timeout layer.
+
+### [2026-12-21](/en/today/2026-12-21)
+
+Claude Opus 5.6 (`claude-opus-5-6`, $4/$20 per MTok) and Claude Sonnet 5.6 (`claude-sonnet-5-6`, $2/$10 per MTok) launch, both with a 1M-token context window, available via the Claude API, Bedrock, Claude Platform on AWS/GCP (both managed options), and Microsoft Foundry (not yet on Bedrock's Mantle endpoint). Opus 5.6 requires 30-day data retention (ZDR-eligible orgs excepted). **Sonnet 5.6 defaults to `medium` thinking effort (5.5 defaulted to `high`) — the first time this knowledge base has recorded a flagship model's default thinking effort being DOWNGRADED rather than raised or held** — possibly signaling the Sonnet tier's capability has improved enough that maxing out default effort is no longer necessary, or a new cost/latency-vs-quality tradeoff; worth watching whether future generations continue this direction. A new stop reason `schema_enforcement_failed` is added (for structured-output/strict-tool-call failures). **Breaking changes**: code that edits the system prompt/tool list/earlier messages, or reads thinking-summary timing information, may break after upgrading. Opus 5.6 on Google Cloud supports Fast mode (at a premium). Same day, Claude Code v2.1.354 makes Opus 5.6/Sonnet 5.6 the default models across most plans/providers (Enterprise requires admin opt-in; see [coding-agents](/en/topics/coding-agents)).
+
+### [2026-12-18](/en/today/2026-12-18)
+
+TLS is moving to P-384 keys, with a future requirement for TLS 1.3 — clients still pinned to TLS 1.2 without P-384 need to upgrade ahead of time, a classic "easy to overlook, then suddenly can't connect" infrastructure breaking change. Same day, MCP tool image returns enter beta (see [mcp](/en/topics/mcp)).
+
+### [2026-12-17](/en/today/2026-12-17)
+
+Anthropic publishes Claude Conjectures: an open catalog of several hundred AI-generated biology hypotheses produced by Claude agents working with Anthropic's molecular biology team (drawn from public genomics data, curated over roughly two months from tens of thousands of candidates), paired with up to $100M in grants (roughly $120K cash + $100K in Claude credits per project) for outside scientists to verify them; 4 hypotheses already have preliminary lab evidence. Appearing the same week as 12-15's LangChain Deep Agents protein-design case, these are two parallel "AI-driven science" landing modes — generating hypotheses plus funding verification vs. directly generating candidate solutions (see [deep-agents](/en/topics/deep-agents)).
+
+### [2026-12-16](/en/today/2026-12-16)
+
+Anthropic ships several platform/tooling updates the same day: a Rust SDK beta (`cargo add anthropic`, supporting typed requests/streaming/structured outputs/OTel tracing, with possible breaking changes before 1.0); OpenTelemetry export reaches full GA (no longer needs a beta header); a "Sign in with Claude" beta (OAuth-style sign-in for third-party apps/connectors). Same day, Claude Code's default subagent concurrency limit rises from 20 to 64 (still 32 on machines with ≤4GB RAM, overridable via `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`) — directly affecting how many subagents can run at once for workflows that lean heavily on multi-agent Team mode (see [coding-agents](/en/topics/coding-agents)).
 
 ### [2026-12-09](/en/today/2026-12-09)
 

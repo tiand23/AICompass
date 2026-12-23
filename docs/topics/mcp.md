@@ -35,6 +35,14 @@ MCP（Model Context Protocol）：Anthropic 提出的开放协议，标准化 AI
 
 ## Timeline
 
+### [2026-12-18](/today/2026-12-18)
+
+Anthropic 新增 MCP 工具返回图片支持（beta）：Claude 现在可以接收 MCP 工具返回的图片，而不只是文本/结构化数据。同日 Claude Code "从 MCP 服务器加载 Skill"（11-25 推出）转为正式 GA——确认"MCP 服务器既提供工具也提供配套 Skill"这一分发模式已足够成熟，是 MCP 与 Skill 两条分发路径合流趋势的又一进度节点（详见 [agent-skills](/topics/agent-skills)）。
+
+### [2026-12-17](/today/2026-12-17)
+
+Claude Code 新增工具权限精确到单个 MCP 工具参数（如 `mcp__github__create_pull_request(repo:acme*)` 只放行特定仓库前缀）——把 MCP 工具调用的权限颗粒度从"整个工具允许/禁止"下沉到"这个工具在什么参数条件下才允许"，对企业治理场景（如只许向特定仓库开 PR）是直接可用的细粒度控制能力（详见 [coding-agents](/topics/coding-agents)）。
+
 ### [2026-11-30](/today/2026-11-30)
 
 Google 官方 **ChromeDevTools/chrome-devtools-mcp**（给编码 Agent 提供结构化浏览器自动化/调试/性能剖析能力的 MCP 服务器，而非基于截图的浏览器操作）星标从 3 月约 2.8 万持续增长到 11 月末约 5~6 万——代表 MCP 生态里"结构化调试访问替代截图式 computer-use"这条路线在编码 Agent 场景的成熟案例，与 10-14 已收录的 CLI-Anything（GUI 转结构化命令行）是同一思路的延伸（详见 [coding-agents](/topics/coding-agents)）。

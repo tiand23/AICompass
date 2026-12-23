@@ -42,7 +42,8 @@ High-star representative repos at topic creation (2026-07):
 | scientific-agent-skills | New (hit Trending 2026-08-31, ~30-40k stars total) | 165 validated scientific-research skills + 100+ scientific databases, covering biology, chemistry, medicine, and drug discovery |
 | academic-research-skills | New (hit Trending 2026-09-01, ~44k stars total) | Full academic-research-workflow skill suite: research → write → review → revise → finalize; companion Codex-native version available |
 | ponytail | New (hit Trending 2026-09-03, climbed to ~122k stars within 9 days, the fastest-growing skill repo recently) | Enforces a "decision ladder" to compress AI-generated code volume; official benchmark shows an average 54% reduction in code output |
-| mattpocock/skills | As of 2026-10-08, ~281k stars total (up from ~207k when first listed 08-07 — still leads the skill ecosystem's single hottest point) | Engineering discipline distilled from a personal `.agents` directory |
+| mattpocock/skills | As of 2026-12-22, 355,436 stars total (up ~7,815 in the week alone, still the ecosystem's single hottest point — up from ~281K as of 10-08) | Engineering discipline distilled from a personal `.agents` directory, explicitly positioned as "skills, not a framework," pushing back against framework-style tools like Spec-Kit/GSD/BMAD that take over the whole dev process |
+| google-gemini/gemini-skills | New (hit Trending 2026-12-22, 7,760 stars total) | Google's official release: an official Skill collection for the Gemini API/SDK and model-agent interactions — a second official Google Skill supply line running alongside the existing google/skills (which covers Google's whole product line) |
 | rea | Spikes another +54,706/day on 2026-10-09 (first listed 10-08 at +7,744/day), ~186K stars total over two days — the fastest riser among recent skill/agent-tool repos | An MCP server + CLI wiring Ghidra/IDA Pro-class reverse-engineering tools behind an agent, analyzing native binaries/Electron/.NET/APKs/websites with evidence-backed explanations and recreation steps |
 | vercel-labs/skills | New (hit Trending 2026-10-09, `npx skills`) | Vercel's official vendor-neutral skill package manager, supporting Claude Code/OpenCode/Codex/Cursor and 75+ other agents |
 | HKUDS/CLI-Anything | New (hit Trending 2026-10-14, ~52k stars total) | A 7-phase automated pipeline generating an agent-native CLI (REPL+JSON+SKILL.md) for any GUI software, now unified under a `skills/` directory |
@@ -72,6 +73,10 @@ High-star representative repos at topic creation (2026-07):
 - [Claude Code repos star leaderboard](https://githublb.vercel.app/topic/claude-code)
 
 ## Timeline
+
+### [2026-12-22](/en/today/2026-12-22)
+
+GitHub Trending: **mattpocock/skills** keeps racking up stars this week with an explicitly "anti-framework" stance (up ~7,815, now 355,436 total), positioning itself as a composable set of engineering skills rather than a framework that takes over the whole dev process the way Spec-Kit does (already tracked, crossed 150K stars 11-30); the same week, **google-gemini/gemini-skills** (7,760 stars) launches, Google's official entry into the "Agent Skill packaging" race for the Gemini API/SDK. The "should a Skill be a composable small capability pack, or a framework that owns the whole process" divide gets its first direct side-by-side comparison on GitHub Trending's own heat numbers; Google's official entry also continues the trend of "Skill packaging moving from community-driven to official vendor supply" (see the 10-13, 11-25, and 12-09 entries).
 
 ### [2026-12-09](/en/today/2026-12-09)
 

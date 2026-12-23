@@ -15,6 +15,7 @@ AI 被用于网络安全攻防本身——区别于 [agentic-safety](/topics/age
 - **AI 对抗 AI 的防御姿态开始出现**：Microsoft Perception 用红/蓝/绿"Agent 团队"自主发现、调查、修复安全威胁；LangChain 披露的 Cogent Security 案例里，持续运行的"Context Engine" Agent 群负责防守，同时被另一层每小时运行的生产评分器实时监督——"用 Agent 管理 Agent 安全风险"这一自反性治理模式正在从概念变成具体产品。
 - **开源自主渗透测试工具呈现多点并发走红，而非单一项目偶然热度**：vxcontrol/pentagi（已于 2026-10-14 收录，详见 [agentic-safety](/topics/agentic-safety)）与后来的 ARTEX（BaaRai/ARTEX）是同一赛道里几乎同期走红的两个独立开源实现，双双因"可被武器化"的双用途风险引发主流安全媒体关注，说明这是一个正在形成的工具类别。
 - **厂商自营安全审计 Skill 的出现**：Cloudflare 重新发布 "security-audit-skill"，把编码 Agent 变成多阶段、多子 Agent 的安全审计员——基础设施厂商亲自下场提供安全审计类 Agent Skill，和此前主要由社区（iFixAi 等业务目标审计工具）供给的格局形成对照。
+- **三大厂商在数周内集体收敛到"受限访问的网络安全专精能力"**：OpenAI（GPT-6 Cyber 11-05、GPT-6.2 Cyber 12-21）、Google（Gemini 4 Carbon 10-28、Gemini Titanium 12-16）、Microsoft（Perception 11-17）在 2026 年第四季度几乎同期各自推出网络安全专精模型/Agent 套件，且无一例外首发都采用"受邀合作伙伴/审批组织优先"的受限访问节奏——这已经不是个别厂商的试探性动作，而是整个行业在"AI 网络安全能力该怎么发布"这件事上形成的事实共识。
 
 ## 相关技术
 
@@ -35,6 +36,14 @@ AI 被用于网络安全攻防本身——区别于 [agentic-safety](/topics/age
 - [Introducing Gemini 4 Carbon（Google）](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/)
 
 ## Timeline
+
+### [2026-12-21](/today/2026-12-21)
+
+OpenAI 发布 GPT-6.2 Cyber：面向代码/二进制漏洞调查与补丁验证，继任 11-05 的 GPT-6 Cyber，经 Responses API 向受审批组织开放（此前 12-01 AWS re:Invent 已预告"即将登陆 Bedrock"），暂无公开定价/基准数字。是本周内第三个网络安全专精模型发布（另两个是同期的 Google Gemini Titanium 与此前的 Microsoft Perception）。
+
+### [2026-12-16](/today/2026-12-16)
+
+Google 发布 Gemini Titanium：面向网络防御的前沿模型，作为 "Fairwind" 网络防御计划的一部分，仅限更严格的 "Fairwind Beacon" 层级受邀合作伙伴使用，CrowdStrike、Palo Alto Networks、Zscaler 为早期测试方；Google 宣称基准领先但未公开可独立验证的数字。延续 Gemini 4 Carbon（10-28）之后 Google 在网络防御模型赛道的第二次投入，访问节奏延续"受邀合作伙伴优先"的行业惯例。
 
 ### [2026-12-09](/today/2026-12-09)
 

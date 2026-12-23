@@ -42,6 +42,18 @@ Long-horizon autonomy is the current frontier of agent capability competition, a
 
 ## Timeline
 
+### [2026-12-19](/en/today/2026-12-19)
+
+LangChain publishes a deep-dive on "patterns for building persistent agents," breaking down concrete primitives built around 12-09's LangSmith Managed Agents: **watch mode** (monitors Slack, replying `[quiet]` on its own when no response is needed); goals recorded in Markdown files (`/memories/user/goals/<slug>.md`, with status/outcome/next-step, advanced by a shared heartbeat); shared skills with per-user cron settings; hourly heartbeat middleware; an **"attention budget"** (at most one unsolicited offer per 24 hours, working hours only, with a 7-day backoff); nightly memory consolidation ("dreaming") compressed into AGENTS.md; and **agent swarms** (a lead agent delegating via `define_deep_agent` to researcher/reviewer/forked-clone subagents, the example using `claude-opus-5-5`). The "attention budget" directly encodes the principle of "efficiency first, but don't over-intrude" into a configurable parameter (at most once a day, working hours only, 7-day cooldown) — the most concrete engineering answer yet, in this knowledge base, to "how much proactivity should an agent have"; the "dreaming" memory consolidation also gives a concrete implementation to 11-21's Knowledge Factory thesis that "knowledge should be reconciled offline by a background task, not rewritten live by the agent itself" (see [agent-memory](/en/topics/agent-memory)).
+
+### [2026-12-17](/en/today/2026-12-17)
+
+Anthropic publishes Claude Conjectures (see [claude-models](/en/topics/claude-models)): agents generate biology hypotheses in bulk, with external human scientists funded to verify them. Appearing the same week as 12-15's LangChain protein-design case, these are two different "AI-driven science" landing modes worth comparing — generating hypotheses vs. generating candidate solutions.
+
+### [2026-12-15](/en/today/2026-12-15)
+
+LangChain publishes a scientific-discovery case study: the open-source Deep Agents harness paired with open-weight models (Kimi K3, GLM-5.3, called via Amazon Bedrock) designs protein minibinders, with a Deep Agents controller running on a CPU-only EC2 instance orchestrating work on a separate H100 GPU host, all traced end-to-end in LangSmith. 5 target proteins, 3 runs per model per target (30 total), each run producing 30 candidates over 24 hours and scored via ipSAE; results: open models matched Claude Opus 5 on simple single-subunit targets but trailed on complex multimeric ones, with scores still rising at the 24-hour cutoff — suggesting the bottleneck is time, not capability, which echoes 12-14's BackOfficeBench theme from a different angle: some tasks aren't failures of capability, just of time allotted. An architecture case study (context summarization, sandboxed compute, recoverable state), not a product launch.
+
 ### [2026-12-14](/en/today/2026-12-14)
 
 LlamaIndex releases BackOfficeBench, throwing cold water on always-on goal-pursuing agents: across 71 simulated workdays each for 9 frontier models, even the best performer, Astra 6.3, achieves a fully clean "every workday passed" sequence in only 2 of 20 simulated companies, with Astra 6.2 and Gemini 4 Neon each managing just 1 of 20; judgment/scope-of-job errors account for 58% of all failures among the top 5 models. Landing exactly one week after 12-09's LangSmith Managed Agents launch, the contrast is stark — the hosted infrastructure (scheduling, memory, human interrupt points) is ready, but model reliability over many consecutive days remains the real bottleneck (see [agent-evaluation](/en/topics/agent-evaluation)).

@@ -2,7 +2,7 @@
 
 ## 简介
 
-Anthropic 的 Claude 模型家族。当前主要档位：旗舰的 Opus 系列（最新 Opus 5.5）、更高一级的 Mythos 级（最新 Fable 5.2 / Mythos 5.2，位于 Opus 之上，两者同底座、安全护栏级别不同，Fable 面向所有人公开可用，Mythos 仅向通过 Cyber/Life Sciences 验证计划的受信任组织开放）、均衡的 Sonnet 与轻量的 Haiku。可通过 Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry、Google Cloud（Anthropic 自营托管）使用。
+Anthropic 的 Claude 模型家族。当前主要档位：旗舰的 Opus 系列（最新 Opus 5.6）、均衡档 Sonnet（最新 Sonnet 5.6）、更高一级的 Mythos 级（最新 Fable 5.2 / Mythos 5.2，位于 Opus 之上，两者同底座、安全护栏级别不同，Fable 面向所有人公开可用，Mythos 仅向通过 Cyber/Life Sciences 验证计划的受信任组织开放）、均衡的 Sonnet 与轻量的 Haiku。可通过 Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry、Google Cloud（Anthropic 自营托管）使用。
 
 ## 为什么重要
 
@@ -36,6 +36,26 @@ Claude 是 Agent 与编码场景的主流模型选择之一。其模型线的每
 - [模型总览](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 ## Timeline
+
+### [2026-12-22](/today/2026-12-22)
+
+Messages API 新增 Resumable Messages（beta）：因 `max_tokens`、超时或暂停而被截断的响应，现在可凭续传 token 继续接收，不必整个请求重新发起——是对 12-09 已上线"异步工具调用"的直接补充，两者合起来让长时间运行的 Agent 请求在网络/时限层面更有韧性。
+
+### [2026-12-21](/today/2026-12-21)
+
+Claude Opus 5.6（`claude-opus-5-6`，4/20 美元每百万 token）与 Claude Sonnet 5.6（`claude-sonnet-5-6`，2/10 美元每百万 token）发布，均 100 万 token 上下文，经 Claude API、Bedrock、AWS/GCP 上的 Claude Platform（两种托管方式）、Microsoft Foundry 提供（暂未登陆 Bedrock Mantle 端点）。Opus 5.6 要求 30 天数据留存（ZDR 合规组织除外）。**Sonnet 5.6 默认思考强度改为 `medium`（5.5 默认 `high`）——本知识库记录到的第一次主力模型默认思考强度"降档"而非提升或维持**，可能意味着 Sonnet 档能力已提升到无需默认拉满思考强度也能达标，也可能是成本/延迟与质量的新权衡，值得持续观察后续代际是否延续这个方向。新增 stop reason `schema_enforcement_failed`（结构化输出/严格工具调用失败场景）。**破坏性变更**：编辑 system prompt/工具列表/历史消息，或读取 thinking 摘要时间信息的代码，升级后可能失效。Google Cloud 上的 Opus 5.6 支持 Fast mode（溢价计费）。同日 Claude Code v2.1.354 把 Opus 5.6/Sonnet 5.6 设为多数方案/供应商下的默认模型（企业版需管理员手动开启，详见 [coding-agents](/topics/coding-agents)）。
+
+### [2026-12-18](/today/2026-12-18)
+
+TLS 将迁移到 P-384 密钥，未来会要求 TLS 1.3——仍固定在 TLS 1.2 且未配 P-384 的客户端需提前升级，属于典型"容易被忽略、过期后直接连不上"的基础设施类破坏性变更。同日新增 MCP 工具图片返回 beta（详见 [mcp](/topics/mcp)）。
+
+### [2026-12-17](/today/2026-12-17)
+
+Anthropic 发布 Claude Conjectures：开放目录收录数百条由 Claude Agent 与 Anthropic 分子生物学团队合作产出的 AI 生成生物学假说（基于公开基因组数据，历时约两个月、数万候选中筛选），配套最高 1 亿美元资助（单项目约 12 万美元现金 + 约 10 万美元 Claude 额度）供外部科学家验证，已有 4 条假说获初步实验室证据支持。与同周 12-15 LangChain 的 Deep Agents 蛋白质设计案例是两种并行的"AI 驱动科研"落地模式——生成假说+资助验证 vs 直接生成候选方案（详见 [deep-agents](/topics/deep-agents)）。
+
+### [2026-12-16](/today/2026-12-16)
+
+Anthropic 当日发布多项平台/工具更新：Rust SDK 公测（`cargo add anthropic`，支持类型化请求/流式/结构化输出/OTel 追踪，1.0 前可能有破坏性变更）；OpenTelemetry 导出转为正式 GA（不再需要 beta header）；"Sign in with Claude" 公测（面向第三方应用/连接器的 OAuth 式登录）。同日 Claude Code 默认子 Agent 并发上限从 20 提到 64（内存 ≤4GB 机器仍为 32，可经 `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` 覆盖）——对大量使用多 Agent Team 模式的工作流，直接影响同时能跑多少个子 Agent（详见 [coding-agents](/topics/coding-agents)）。
 
 ### [2026-12-09](/today/2026-12-09)
 

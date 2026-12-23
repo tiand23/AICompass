@@ -33,6 +33,10 @@ The agent workspace is the next interaction form after the chat interface: from 
 
 ## Timeline
 
+### [2026-12-15](/en/today/2026-12-15)
+
+OpenAI releases Skydive: voice-driven computer control (powered by GPT-6.1 Terra, debuting on the ChatGPT desktop app for macOS) — the desktop agent workspace's interaction entry point extends further, from "type/click" to "give operational commands directly by voice," another expansion of the existing workspace interaction form (full technical detail in [voice-agents](/en/topics/voice-agents)).
+
 ### [2026-08-12](/en/today/2026-08-12)
 
 holaOS open-sources (6.2k stars total): "the computer for you and your agent" — Claude Code/Codex/its native agent run side by side in one workspace sharing plain-text local memory, 100+ integrations plus MCP, built-in models and BYOK. Multi-agent parallelism with cross-agent shared memory becomes a new differentiator for workspace products.

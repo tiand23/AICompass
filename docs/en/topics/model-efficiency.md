@@ -45,6 +45,18 @@ Frontier models keep growing, but most production workloads (classification, emb
 
 ## Timeline
 
+### [2026-12-18](/en/today/2026-12-18)
+
+The Hugging Face community releases a unified LoRA adapter for Qwen4-35B-A3B targeting the "Pi" coding-agent harness (**numbers unverified, secondary-sourced**): a single adapter spanning the low/high/xhigh reasoning-effort tiers, trained with reinforcement learning inside the harness itself; secondary reports claim 9-33% output-token savings on two benchmarks with accuracy holding steady, plus an unverified figure of 69.3% on SWE-bench Pro Hard. If accurate, this would be another case of "RL training specialized for a specific harness in exchange for token savings," but given the questionable source reliability, it's recorded only as a watch item, not a confirmed conclusion (see [coding-agents](/en/topics/coding-agents)).
+
+### [2026-12-17](/en/today/2026-12-17)
+
+Google releases EmbeddingGemma for Biomedicine: an open, 740M-parameter multimodal embedding model built on EmbeddingGemma, tuned for health-AI retrieval/search/classification/clustering/RAG across medical imaging, text, and single-cell data, beating the baseline MedSigLIP on the large majority of primary biomedical benchmarks, designed to pair with MedGemma 2 as a source-traceable retrieval layer. A concrete landing of the "specialized small models for narrow-domain embedding/retrieval" efficiency path in a vertical healthcare scenario.
+
+### [2026-12-16](/en/today/2026-12-16)
+
+Hugging Face ships tokenizers v1.0.0: SIMD tokenization splitting, thread-local caching, and buffer reuse lift single-thread encoding speed 3-30x over v0.23, alongside a workspace split — an easy-to-overlook but wide-reaching performance upgrade to the underlying infrastructure most of the HF ecosystem's coding/agent stacks depend on. The same day, LangChain releases raven-1 — a purpose-built model for evaluating agent execution trajectories, at roughly 1/450th the cost of using Claude Opus 5.5 as the judge — another data point in the "specialized small models replacing frontier models for narrow-task judgment" trend (full evaluation-angle detail in [agent-evaluation](/en/topics/agent-evaluation)).
+
 ### [2026-11-30](/en/today/2026-11-30)
 
 Hugging Face publishes its "State of Open Source, Fall 2026" report: the Hub now hosts 3M+ public models (+50%+ since 2025), 1M+ datasets, and 1.5M+ Spaces; the most-liked open models are now dominated by Chinese labs (Qwen, Kimi, DeepSeek), with Alibaba's Qwen3.8-27B as the single most-liked model on the Hub (18K+ likes within about 3 months) — continuing the trend from the 08-14 "State of Open Models, Summer 2026" report that Chinese labs' monthly parameter-scale ceiling dwarfs the US's, this time via "likes," a metric that more directly reflects current attention (that report already distinguished "downloads" and "likes" as two nearly non-overlapping leaderboards; see the 08-14 entry).

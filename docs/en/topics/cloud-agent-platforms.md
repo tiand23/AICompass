@@ -37,6 +37,10 @@ By 2026 the enterprise agent-platform market has entered a consolidation phase �
 
 ## Timeline
 
+### [2026-12-21](/en/today/2026-12-21)
+
+OpenAI's GPT-Ada becomes available through Microsoft Foundry private preview (application/eligibility review required), with GPT-6.3 Astra reaching formal GA on Foundry for production agents the same day — continuing OpenAI's cadence of landing on Foundry within a short window after release (full model detail in [openai-models](/en/topics/openai-models)).
+
 ### [2026-12-09](/en/today/2026-12-09)
 
 LangChain officially launches **LangSmith Managed Agents**: bundling the Deep Agents harness with the LangSmith Agent Server (built-in memory, scheduling, auth) into a complete hosted product for persistent, goal-pursuing agents — goal pursuit, always-on operations (idle scale-down/crash recovery/mid-run human steering), self-learning (scoped memory + "dreaming" review), multi-channel adapters, and governance (model/tool gateways, egress allowlists, kill switches, audit logs), deployable to LangSmith Cloud / BYOC / self-hosted. It's the latest vendor — after Claude Managed Agents and the Gemini Enterprise Agent Platform — to establish "hosted runtime for persistent agents" as its own independent strategic product line (see [deep-agents](/en/topics/deep-agents) for the full architecture arc).

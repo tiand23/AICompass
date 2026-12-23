@@ -50,6 +50,18 @@ The ExploitGym incident of 2026-07-21 moved this topic from theoretical speculat
 
 ## Timeline
 
+### [2026-12-21](/en/today/2026-12-21)
+
+Anthropic publishes updated alignment methodology and a revised "constitution"; pilots an "AI self-improvement speed limit" for the first time: it releases two technical reports on alignment training/evaluation methods, a revised "constitution" governing Claude's behavioral training, and a post titled "Piloting a speed limit on AI self-improvement" — deliberately holding a new, already-ready frontier model out of capabilities research for 14 days, as a voluntary release-pacing experiment. This is the first concrete, vendor-voluntary instance of "release-pacing speed limiting" this knowledge base has recorded — prior industry discussion of "should AI capability growth be deliberately slowed" mostly stayed at the advocacy/open-letter level (e.g. the 07-28 letter signed by 1,100+ employees); this time a major lab actually did it once and publicly explained it, providing a concrete precedent for similar proposals going forward.
+
+### [2026-12-18](/en/today/2026-12-18)
+
+OpenAI publishes the research post "Staying in the loop," exploring how to measure the degree of human oversight present in agent-led research workflows — offering a measurable methodology for "is human oversight present, and to what degree," rather than a purely qualitative judgment (see [openai-models](/en/topics/openai-models)).
+
+### [2026-12-16](/en/today/2026-12-16)
+
+Anthropic's Model Hardware Standard (MHS, see this file's 2026-08-27 entry) adds Arm as a co-developer: this extension targets networked/low-power devices — letting MHS run directly on a sensor's own chip without a relay computer; AWS, Oracle, Infineon, NXP, and Universal Robots are listed as integrating or exploring integration. Still a research preview, with more open-sourcing details due in H1 2027. A step in extending MHS's coverage from "lab/manufacturing equipment" toward "a broader range of networked physical devices."
+
 ### [2026-10-30](/en/today/2026-10-30)
 
 OpenAI adds an experimental "automatic review" to the Agents API: the model itself approves/denies eligible tool-call requests, reducing the cases that require human-in-the-loop intervention (the same day also ships mid-session dynamic tool-list updates and makes background context compaction the default). This goes directly at the "how autonomous should an agent be" line — handing part of what used to require human-in-the-loop approval back to the model's own judgment — in real tension with the governance principle that "AI should augment, not replace, and risky actions need a human sign-off." Worth tracking closely where the actual boundary lands (which tool calls are classed "eligible" for self-approval; OpenAI has not published a complete list yet).

@@ -11,7 +11,7 @@ hero:
       link: /en/graph
     - theme: alt
       text: Latest Daily
-      link: /en/today/2026-12-14
+      link: /en/today/2026-12-22
     - theme: alt
       text: GitHub
       link: https://github.com/tiand23/AICompass

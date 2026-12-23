@@ -35,6 +35,10 @@ Agent 开发框架版图：LangGraph（LangChain 系，图编排）、CrewAI（�
 
 ## Timeline
 
+### [2026-12-17](/today/2026-12-17)
+
+Hugging Face 发布 SmolSwarm：开放训练方案，通过自蒸馏教会 LLM Agent 通过共享留言板协作——只保留团队任务成功、且 Agent 之间确实发生交流的轨迹（在 Qwen3.5-9B 自己产出的"团队"轨迹上微调，而非单体轨迹），损失函数只计算每个 Agent 自己产出的 token。关键发现：只用单体解答数据训练，个体准确率提升但团队表现反而下降；用协作轨迹训练则两者同时提升。4 个 SmolSwarm Agent 在 AoPS Bench 上用约 75,600 输出 token 拿到 76.0% 的得分，16 个基座模型 Agent 需要约 36 万 token 才拿到 74.6%。已开源模型（SmolSwarm-9B）、数据集、代码及终端工具 "Pi Swarm"。"只用单体数据训练反而损害团队表现"是对任何想靠多 Agent 协作提效的团队的具体反直觉警示——协作能力需要专门用协作轨迹训练，而非堆模型数量就能涌现（详见 [deep-agents](/topics/deep-agents)）。
+
 ### [2026-08-29](/today/2026-08-29)
 
 three.ws 开源（Apache 2.0）：把 3D 具身生成、多模型路由运行时（Claude/GPT-5.x/Grok/开源模型）、基于 Solana 与 x402 支付协议的链上经济身份、72 个 MCP server 等多端分发整合进单一 Agent 实例——"具身+推理+支付+分发"四件套的综合框架，其中链上身份让 Agent 可自主收发 USDC 微支付而无需人工托管私钥（已完成 110,416 笔结算），补上 Agent 经济活动这条此前较少涉及的线（详见 [mcp](/topics/mcp)）。

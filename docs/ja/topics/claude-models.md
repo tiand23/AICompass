@@ -2,7 +2,7 @@
 
 ## 概要
 
-Anthropic の Claude モデルファミリー。現在の主なティア：フラッグシップの Opus 系（最新は Opus 5.5）、Opus の上位に位置する Mythos クラス（最新は Fable 5.2 / Mythos 5.2。両者は同一の基盤モデルだが安全対策のレベルが異なり、Fable は全ユーザー向けに一般提供、Mythos は Cyber/Life Sciences 検証プログラムで認証された信頼済み組織限定）、バランス型の Sonnet、軽量の Haiku。Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry、Google Cloud（Anthropic 自社運営のホスティング）から利用できる。
+Anthropic の Claude モデルファミリー。現在の主なティア：フラッグシップの Opus 系（最新は Opus 5.6）、バランス型の Sonnet（最新は Sonnet 5.6）、Opus の上位に位置する Mythos クラス（最新は Fable 5.2 / Mythos 5.2。両者は同一の基盤モデルだが安全対策のレベルが異なり、Fable は全ユーザー向けに一般提供、Mythos は Cyber/Life Sciences 検証プログラムで認証された信頼済み組織限定）、軽量の Haiku。Claude API、Amazon Bedrock、Google Vertex AI、Microsoft Foundry、Google Cloud（Anthropic 自社運営のホスティング）から利用できる。
 
 ## なぜ重要か
 
@@ -36,6 +36,26 @@ Claude はエージェントとコーディング用途における主流のモ�
 - [モデル概要](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 ## Timeline
+
+### [2026-12-22](/ja/today/2026-12-22)
+
+Messages API に Resumable Messages（beta）を追加：`max_tokens`、タイムアウト、一時停止によって途中で切れたレスポンスを、リクエスト全体をやり直すことなく再開トークンで続きから受け取れるようになった——12-09 の非同期ツール呼び出しを直接補完するもので、両者合わせて長時間稼働する Agent リクエストがネットワーク/タイムアウト面でより堅牢になる。
+
+### [2026-12-21](/ja/today/2026-12-21)
+
+Claude Opus 5.6（`claude-opus-5-6`、100 万トークンあたり 4/20 ドル）と Claude Sonnet 5.6（`claude-sonnet-5-6`、100 万トークンあたり 2/10 ドル）が発表。両モデルとも 100 万トークンのコンテキストウィンドウを持ち、Claude API、Bedrock、AWS/GCP 上の Claude Platform（両方のマネージド方式）、Microsoft Foundry から利用可能（Bedrock の Mantle エンドポイントにはまだ未対応）。Opus 5.6 は 30 日間のデータ保持を要求する（ZDR 適格組織を除く）。**Sonnet 5.6 はデフォルトの思考強度を `medium` に変更（5.5 のデフォルトは `high` だった）——本ナレッジベースが記録した中で初めて、フラッグシップモデルのデフォルト思考強度が引き上げや維持ではなく「引き下げ」られた事例**であり、Sonnet 帯の能力がデフォルトで思考強度を最大にしなくても基準を満たせる水準まで向上したことを意味するのか、それともコスト/レイテンシと品質の新たなトレードオフなのかは、今後の世代でこの方向が続くかどうか引き続き注視する価値がある。新しい stop reason `schema_enforcement_failed`（構造化出力/厳格なツール呼び出しの失敗時）を追加。**破壊的変更**：system prompt/ツールリスト/過去のメッセージを編集するコードや、thinking 要約のタイミング情報を読み取るコードは、アップグレード後に動作しなくなる可能性がある。Google Cloud 上の Opus 5.6 は Fast mode（プレミアム課金）に対応。同日、Claude Code v2.1.354 は Opus 5.6/Sonnet 5.6 を多くのプラン/プロバイダーでデフォルトモデルに設定した（Enterprise は管理者の有効化操作が必要。詳細は [coding-agents](/ja/topics/coding-agents)）。
+
+### [2026-12-18](/ja/today/2026-12-18)
+
+TLS は P-384 鍵へ移行予定で、将来的には TLS 1.3 が必須になる——P-384 未対応で TLS 1.2 に固定されたクライアントは前もってアップグレードが必要で、典型的な「見落とされがちで、期限切れ後は突然接続できなくなる」類のインフラ破壊的変更。同日、MCP ツールの画像返却が beta に入った（詳細は [mcp](/ja/topics/mcp)）。
+
+### [2026-12-17](/ja/today/2026-12-17)
+
+Anthropic が Claude Conjectures を発表：Claude Agent が Anthropic の分子生物学チームと協力して生成した数百件の AI 生成生物学仮説（公開ゲノミクスデータに基づき、約 2 か月かけて数万件の候補から選定）を収録したオープンカタログで、外部の科学者による検証に向け最大 1 億ドルの助成（1 プロジェクトあたり現金約 12 万ドル＋ Claude クレジット約 10 万ドル）を提供する；すでに 4 件の仮説が予備的な実験室的証拠を得ている。同じ週に登場した 12-15 の LangChain Deep Agents のタンパク質設計事例と並び、「AI 駆動の科学研究」の 2 つの並行する着地モード——仮説生成＋検証資金提供 vs 候補案の直接生成——として比較できる（詳細は [deep-agents](/ja/topics/deep-agents)）。
+
+### [2026-12-16](/ja/today/2026-12-16)
+
+Anthropic が同日に複数のプラットフォーム/ツール更新を発表：Rust SDK ベータ版（`cargo add anthropic`、型付きリクエスト/ストリーミング/構造化出力/OTel トレーシングに対応、1.0 前は破壊的変更の可能性あり）；OpenTelemetry エクスポートが正式 GA に（beta ヘッダー不要）；「Sign in with Claude」ベータ版（サードパーティアプリ/コネクタ向けの OAuth 方式サインイン）。同日、Claude Code のデフォルトサブエージェント並行実行数上限が 20 から 64 に引き上げられた（メモリ 4GB 以下のマシンでは引き続き 32、`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` で上書き可能）——マルチ Agent Team モードを多用するワークフローでは、同時に実行できるサブエージェント数に直接影響する（詳細は [coding-agents](/ja/topics/coding-agents)）。
 
 ### [2026-12-09](/ja/today/2026-12-09)
 

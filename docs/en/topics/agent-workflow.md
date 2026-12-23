@@ -34,6 +34,10 @@ Fully autonomous agents remain the minority in 2026 enterprise reality — the m
 
 ## Timeline
 
+### [2026-12-15](/en/today/2026-12-15)
+
+Microsoft Foundry introduces CI/CD for prompt agents: agent definitions (model, instructions, tools) now live in Git, with GitHub Actions deploying a candidate version, running tests, and promoting to production via OIDC auth to Azure; production traffic stays pinned to a trusted version until a candidate passes. This moves the standard software-engineering release pipeline — version control, automated testing, staged rollout — wholesale onto agent-definition management. Where most agent platforms' "release" process has so far meant tweaking a console config and shipping, this is a concrete example of a cloud vendor treating agent definitions as real code inside a standard CI/CD pipeline (see [enterprise-ai-agents](/en/topics/enterprise-ai-agents) for the enterprise-delivery angle).
+
 ### [2026-11-16](/en/today/2026-11-16)
 
 LangChain's "From Tasks to Goals": from an orchestration-paradigm angle, this piece spells out the workflow consequences of the "bounded task → open-ended goal" shift — a purely deterministic orchestration model where "the task ends when it's done" has to gain durable nodes that can pause/resume/wait for human clarification (a "clarification inbox"), plus wake/scheduling mechanisms that can be adjusted mid-run, rather than assuming a single linear flowchart covers every path. The full infrastructure list and productization details live in [deep-agents](/en/topics/deep-agents).

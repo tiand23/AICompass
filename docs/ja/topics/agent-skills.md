@@ -42,7 +42,8 @@ Topic 作成時（2026-07）の高スター代表リポジトリ：
 | scientific-agent-skills | 新登場（2026-08-31 Trending 入り、累計約 3〜4 万スター） | 科学研究向け検証済み skill 165 件 + 100 以上の科学データベース、生物学・化学・医学・創薬をカバー |
 | academic-research-skills | 新登場（2026-09-01 Trending 入り、累計約 4.4 万スター） | 学術研究全工程 skill スイート：調査→執筆→レビュー→修正→仕上げ、Codex ネイティブ版も提供 |
 | ponytail | 新登場（2026-09-03 Trending 入り、9 日間で約 12.2 万スターに到達、直近で最も増加速度が速い） | 強制的な「意思決定のはしご」で AI 生成コード量を圧縮、公式ベンチマークで平均 54% のコード出力削減 |
-| mattpocock/skills | 2026-10-08 時点で累計約 28.1 万スター（初登場の 08-07 時点の約 20.7 万からさらに上昇、skill エコシステム単体最高熱を維持） | 個人の `.agents` ディレクトリから精製した工学規律 skill |
+| mattpocock/skills | 2026-12-22 時点で累計 355,436 スター（同週だけで約 +7,815、skill エコシステム単体最高熱を維持——10-08 時点の約 28.1 万からさらに上昇） | 個人の `.agents` ディレクトリから精製した工学規律 skill で、「フレームワークではなくスキルである」と明確に自己位置づけし、開発フロー全体を乗っ取る Spec-Kit/GSD/BMAD のようなフレームワーク型ツールに異を唱える |
+| google-gemini/gemini-skills | 新登場（2026-12-22 Trending 入り、累計 7,760 スター） | Google 公式リリース、Gemini API/SDK およびモデル-Agent インタラクション向けの公式 Skill 集——Google 全製品ラインをカバーする既存の google/skills と並行するもう 1 つの Google 公式 Skill 供給ライン |
 | rea | 2026-10-09 にさらに日次 +54,706（初登場の 10-08 時点は +7,744）、2 日間で累計約 18.6 万スター——直近の skill/Agent ツール系リポジトリの中で最速の増加速度 | Ghidra/IDA Pro 級の逆向工程ツールを Agent の背後に接続する MCP server + CLI、ネイティブバイナリ/Electron/.NET/APK/Web サイトを証拠付きで解析し再現手順を提示 |
 | vercel-labs/skills | 新登場（2026-10-09 Trending 入り、`npx skills`） | Vercel 公式のベンダー中立な skill パッケージマネージャ、Claude Code/OpenCode/Codex/Cursor など 75+ の Agent に対応 |
 | HKUDS/CLI-Anything | 新登場（2026-10-14 Trending 入り、累計約 5.2 万スター） | 任意の GUI ソフトウェア向けに Agent ネイティブな CLI（REPL+JSON+SKILL.md）を生成する 7 段階自動化パイプライン、`skills/` ディレクトリに統一 |
@@ -72,6 +73,10 @@ Topic 作成時（2026-07）の高スター代表リポジトリ：
 - [Claude Code リポジトリのスターランキング](https://githublb.vercel.app/topic/claude-code)
 
 ## Timeline
+
+### [2026-12-22](/ja/today/2026-12-22)
+
+GitHub Trending：**mattpocock/skills** が今週も「反フレームワーク」の姿勢で引き続きスターを集める（約 +7,815、累計 355,436）——Spec-Kit（既に収録済み、11-30 に 15 万スターを突破）のように開発フロー全体を乗っ取るフレームワークではなく、組み合わせ可能な工学的スキル群として自らを位置づけている；同じ週に **google-gemini/gemini-skills**（7,760 スター）が登場、Gemini API/SDK 向けの「Agent Skill パッケージ化」競争への Google 公式の参入である。「Skill は組み合わせ可能な小さな能力パックであるべきか、それともプロセス全体を所有するフレームワークであるべきか」という対立が、GitHub Trending の熱度数字上で初めて直接比較可能になった；Google の公式参入は「Skill パッケージ化がコミュニティ主導から公式ベンダー供給へ移行する」という流れも継続している（10-13、11-25、12-09 の各項目を参照）。
 
 ### [2026-12-09](/ja/today/2026-12-09)
 

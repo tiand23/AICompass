@@ -36,6 +36,14 @@
 
 ## Timeline
 
+### [2026-12-18](/today/2026-12-18)
+
+OpenAI 发布 GPT-Live-1.2：语音通话中途可共享摄像头视频（无需重启通话），新增 10 个内置语音（普通话、西班牙语、土耳其语、韩语、印度英语、埃及阿拉伯语等），Responses 委托下可同时发送通话音频与转写文本，新增 `speech_eagerness` 参数（低/中/高，默认中，控制对话轮转响应延迟）。是本周内 OpenAI 第二次拓展语音交互能力边界（另一次是 12-15 Skydive）。
+
+### [2026-12-15](/today/2026-12-15)
+
+OpenAI 发布 Skydive：由 GPT-6.1 Terra 驱动，让用户直接用语音指挥电脑完成操作，已上线 ChatGPT 桌面版（macOS），Windows 版本开发中。是"语音交互"与"computer-use"两条此前分别发展的能力线第一次在消费级产品里合流——此前 computer-use 大多靠文字指令或截图识别驱动，Skydive 把语音识别直接接到操作执行链路上（详见 [agent-workspaces](/topics/agent-workspaces)）。
+
 ### [2026-08-21](/today/2026-08-21)
 
 HuggingFace 发布 ASR 基准"刷分"检测方法论：11 个语音识别模型中 6 个显示"数据集指纹识别"迹象而非单纯提升转录能力——语音识别评估的基准可信度受到系统性质疑（详见 [agent-evaluation](/topics/agent-evaluation)）。

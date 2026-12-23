@@ -45,6 +45,26 @@ Terminal coding agents are the main arena of AI coding tool competition, and the
 
 ## Timeline
 
+### [2026-12-22](/en/today/2026-12-22)
+
+LangChain publishes a tutorial, "How to build a company coding agent": deploying a shared, identity-aware coding agent on LangSmith Managed Agents via the `mda` CLI — per-conversation sandbox isolation paired with an auth proxy (secrets never enter the sandbox); policy middleware (`PIIMiddleware`, `ModelCallLimitMiddleware`, `ToolCallLimitMiddleware`, e.g. capping `github__push_files` at 5 per run); the GitHub MCP server distinguishing PRs opened "as the agent" vs "as the user"; an `interrupt_on` human-approval gate before `create_pull_request`; dual-layer memory (repo-wide shared facts vs. per-user preferences). The post cites Stack Overflow data that 73% of developers use AI assistants/agents daily, and that 50% of LangChain's own Managed Agents runs are schedule-triggered. The `interrupt_on` gate before opening a PR, and the explicit agent-vs-user identity distinction, are both directly reusable engineering implementations of "efficiency first, but risky actions need a human signature" in a coding-agent setting (see [enterprise-ai-agents](/en/topics/enterprise-ai-agents)).
+
+### [2026-12-21](/en/today/2026-12-21)
+
+The same day Claude Opus 5.6/Sonnet 5.6 launch, Claude Code v2.1.354 makes both the default models across most plans/providers (Enterprise requires admin opt-in). Model details (including Sonnet 5.6's first-ever default-effort downgrade) are in [claude-models](/en/topics/claude-models).
+
+### [2026-12-18](/en/today/2026-12-18)
+
+Claude Code's "MCP-hosted Skills" moves from beta to full GA (see [mcp](/en/topics/mcp)). Same day, the community releases a unified LoRA adapter for Qwen4-35B-A3B targeting the "Pi" coding-agent harness (covering low/high/xhigh reasoning levels, trained via RL inside the harness) — secondary sources report 9-33% output-token savings and a 69.3% solve rate on SWE-bench Pro Hard, but these numbers come from unverified secondary sourcing and should be checked independently before citing (see [model-efficiency](/en/topics/model-efficiency)).
+
+### [2026-12-17](/en/today/2026-12-17)
+
+LangChain rebuilds the LangSmith CLI: coding-agent traffic now dominates CLI usage (roughly 4x growth in five weeks), and the original human-oriented CLI wasn't efficient for agents. Adds task-shaped commands (`investigate` compares the last 24 hours against the prior week's failures, `replay` reruns failed production inputs, `verify` confirms a fix worked), 7 distinct exit codes, and OS-keychain credential storage; benchmarks show task-shaped commands save 30-78% of tokens versus raw `langsmith api` calls on debugging/analysis tasks. A concrete product case for the new design principle that "tool design should consider whether the primary user is an agent or a human" (see [agent-evaluation](/en/topics/agent-evaluation)). Same day, Claude Code v2.1.352 adds `/code-review --stack` (reviewing a branch plus all its stacked parent branches), permissions scoped down to a single MCP tool parameter (e.g. `mcp__github__create_pull_request(repo:acme*)`), and a `pluginRedirects` setting (see [mcp](/en/topics/mcp)).
+
+### [2026-12-16](/en/today/2026-12-16)
+
+Claude Code's default subagent concurrency limit rises from 20 to 64 (still 32 on machines with ≤4GB RAM) — a fairly large default-value change, directly affecting how many subagents can run at once for workflows leaning heavily on multi-agent Team mode, without manual tuning (see [claude-models](/en/topics/claude-models)).
+
 ### [2026-12-14](/en/today/2026-12-14)
 
 Claude Code v2.1.347: the Plugins API becomes generally available (no longer needs a beta header), letting Claude Enterprise manage plugin inventories, versions, and access control via API; adds `/eval-builder` (beta); the `CLAUDE_CONFIG_DIR` environment variable gets a breaking behavior change — setting it now stops loading instruction files under `~/.claude`, so anyone customizing this variable needs to re-check instruction-loading paths before upgrading.

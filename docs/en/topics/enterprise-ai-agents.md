@@ -36,6 +36,14 @@ This is the main battleground for generative AI in the enterprise. As model capa
 
 ## Timeline
 
+### [2026-12-22](/en/today/2026-12-22)
+
+LangChain publishes a tutorial, "How to Build a Company Coding Agent": per-conversation sandbox isolation paired with an auth proxy that keeps secrets out of the sandbox; GitHub MCP distinguishing agent-identity PRs from user-identity PRs; an `interrupt_on` human-approval gate before destructive actions; dual-layer memory (shared repo facts vs. per-user preferences) — a complete, hands-on blueprint for deploying an enterprise coding agent. The post reveals that 50% of LangChain's own Managed Agents runs are schedule-triggered. See [coding-agents](/en/topics/coding-agents) for the coding-agent technical details.
+
+### [2026-12-15](/en/today/2026-12-15)
+
+Microsoft Foundry introduces CI/CD for prompt agents: agent definitions (model, instructions, tools) live in Git, with GitHub Actions deploying a candidate version, running tests, and promoting to production via OIDC auth to Azure; production traffic stays pinned to a verified version until a candidate passes — moving the standard software-engineering release pipeline wholesale onto agent management. See [agent-workflow](/en/topics/agent-workflow) for the workflow-orchestration angle.
+
 ### [2026-12-09](/en/today/2026-12-09)
 
 Google: the Gemini agent and "minis" arrive in Workspace — the standalone agentic "Gemini agent" extends from Enterprise to self-serve Business Standard/Plus/Starter plans, with a new unified IT/security admin console; "minis" let users create custom AI-coworker agents from a natural-language prompt, up to 8 per organization, each with its own Workspace account. Most notably, the Gemini agent can now call Anthropic Claude and OpenAI models in addition to Gemini 4 — the first time any core enterprise office-agent product from one model vendor has built in a call-out option to another vendor's models, breaking the default assumption that "enterprise agent platform = your own models first." "Routines" let these agents run on a schedule or event trigger, with human approval gates on sensitive actions — continuing the "efficiency first, human gate on risky actions" governance thread.
